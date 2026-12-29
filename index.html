@@ -9,7 +9,44 @@
 /* Original dark-blue background is preserved. Only the visual styling is enhanced. */
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#031326;color:#eefaff;min-height:100vh}
-main{max-width:860px;margin:auto;padding:18px}
+main{max-width:860px;width:100%;min-height:100vh;margin:0 auto;padding:18px;display:flex;flex-direction:column}
+#home,#auth,#dash,#content{width:100%}
+#message{margin:8px 0}
+footer{margin-top:auto;padding:20px 10px 14px}
+.water-showcase{
+ position:relative;isolation:isolate;overflow:hidden;text-align:center;
+ margin:18px 0 10px;padding:22px 16px 20px;border-radius:24px;
+ border:1px solid #48dfff88;
+ background:radial-gradient(ellipse at 50% 0%,#08799b88 0%,#07304b 48%,#041a2d 100%);
+ box-shadow:0 14px 30px #0008,inset 0 1px 4px #ffffff22,0 0 25px #00cfff22;
+}
+.water-showcase:before,.water-showcase:after{
+ content:"";position:absolute;z-index:-1;border:1px solid #4ce5ff33;border-radius:50%;
+ width:260px;height:260px;left:50%;top:50%;transform:translate(-50%,-50%);
+ animation:orbit 16s linear infinite;
+}
+.water-showcase:after{width:330px;height:330px;animation-duration:23s;animation-direction:reverse}
+.tank-scene{height:145px;display:flex;align-items:center;justify-content:center;position:relative}
+.tank-3d{
+ position:relative;width:112px;height:105px;border-radius:18px 18px 25px 25px;
+ background:linear-gradient(90deg,#08769b 0%,#38dfff 24%,#0b7197 55%,#043b60 100%);
+ border:2px solid #8af2ff;box-shadow:inset 8px 0 12px #ffffff44,inset -10px 0 15px #001a35aa,0 15px 22px #0008;
+ transform:perspective(500px) rotateY(-18deg);animation:tankFloat 3.6s ease-in-out infinite;
+}
+.tank-3d:before{content:"";position:absolute;left:-2px;right:-2px;top:-10px;height:20px;border-radius:50%;background:linear-gradient(90deg,#0b5278,#72edff,#075078);border:2px solid #9bf5ff}
+.tank-3d:after{content:"";position:absolute;left:9px;right:9px;bottom:13px;height:35px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#70edff88,#00bde788);border-top:2px solid #b9faff;animation:waterPulse 2.4s ease-in-out infinite}
+.tank-label{position:absolute;left:0;right:0;top:45px;font-size:11px;font-weight:900;letter-spacing:1px;color:#efffff;text-shadow:0 2px 5px #00344e;z-index:2}
+.drop{position:absolute;color:#75edff;font-size:22px;text-shadow:0 0 12px #00dfff;animation:dropRise 2.8s ease-in-out infinite}
+.drop.d1{left:calc(50% - 90px);top:30px}.drop.d2{left:calc(50% + 75px);top:65px;animation-delay:.8s}.drop.d3{left:calc(50% - 65px);top:105px;animation-delay:1.4s}
+.showcase-title{margin:6px 0;color:#8af0ff;font-size:clamp(18px,4vw,24px);text-shadow:0 0 15px #00cfff66}
+.showcase-sub{margin:7px auto 14px;max-width:560px;color:#d1f3ff;line-height:1.7;font-size:14px}
+.service-pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.service-pills span{padding:8px 12px;border:1px solid #60dfff88;border-radius:30px;background:linear-gradient(145deg,#10516d,#062b43);font-size:12px;color:#e9fbff;box-shadow:0 5px 12px #0005}
+@keyframes tankFloat{0%,100%{transform:perspective(500px) rotateY(-18deg) translateY(0)}50%{transform:perspective(500px) rotateY(18deg) translateY(-8px)}}
+@keyframes waterPulse{0%,100%{height:31px;opacity:.75}50%{height:40px;opacity:1}}
+@keyframes dropRise{0%,100%{transform:translateY(8px) scale(.85);opacity:.45}50%{transform:translateY(-10px) scale(1.15);opacity:1}}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
 section{
  background:linear-gradient(145deg,#0b3855,#06243b);
  border:1px solid #4bdfff99;border-radius:24px;padding:24px;margin:18px 0;
@@ -70,7 +107,7 @@ a{color:#7ceaff;text-shadow:0 0 8px #00cfff55}
  button{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{transition:none!important}
+ *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
@@ -106,6 +143,17 @@ a{color:#7ceaff;text-shadow:0 0 8px #00cfff55}
 </section>
 <section id="content" class="hide"></section>
 <p id="message" role="status"></p>
+<section class="water-showcase" aria-label="Water tank cleaning services">
+ <div class="tank-scene" aria-hidden="true">
+  <span class="drop d1">💧</span><span class="drop d2">💧</span><span class="drop d3">✦</span>
+  <div class="tank-3d"><span class="tank-label">PURE WATER</span></div>
+ </div>
+ <h2 class="showcase-title">स्वच्छ टाकी • सुरक्षित पाणी • निरोगी कुटुंब</h2>
+ <p class="showcase-sub">तुमच्या घरातील पाण्याच्या टाकीची स्वच्छता आणि देखभाल — विश्वासार्ह सेवा, स्वच्छतेची काळजी.</p>
+ <div class="service-pills">
+  <span>💧 Overhead Tank</span><span>🏠 Underground Tank</span><span>✨ Deep Cleaning</span>
+ </div>
+</section>
 <footer>ANIL JAMADHADE WATER TANK CLEANING SERVICES<br><a href="tel:+917498442257">+91 7498442257</a></footer>
 </main>
 <script type="module">
