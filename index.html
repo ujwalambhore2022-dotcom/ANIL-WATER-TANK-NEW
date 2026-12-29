@@ -5,128 +5,150 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#031326">
-<title>ANIL JAMADHADE | Water Tank Cleaning Services</title>
-
+<title>ANIL JAMADHADE | Water Tank Cleaning</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--blue:#04cfff;--gold:#f5c96b;--dark:#031326}
-body{font-family:Arial,sans-serif;background:var(--dark);color:white;min-height:100vh;overflow-x:hidden}
-.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 18px;overflow:hidden;background:linear-gradient(180deg,rgba(2,10,25,.48),rgba(2,10,25,.94)),url("https://safaghar.com/uploads/2022/06/large_water-tanks-cleaning-in-nepal.jpg") center/cover no-repeat}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#00cfff42,transparent 50%),linear-gradient(135deg,#00152b88,#002d5088)}
-.hero:after{content:"";position:absolute;width:450px;height:450px;border:1px solid #43dfff55;border-radius:50%;box-shadow:0 0 70px #00bfff33;animation:orbit 12s linear infinite}
-@keyframes orbit{from{transform:rotate(0deg) scale(.8)}to{transform:rotate(360deg) scale(1.35)}}
-.content{position:relative;z-index:2;width:100%;max-width:720px;padding:35px 20px;border:1px solid #83eaff55;border-radius:30px;background:linear-gradient(145deg,#061e35bb,#062d48a8);backdrop-filter:blur(12px);box-shadow:0 0 45px #00cfff33,inset 0 0 30px #ffffff0c}
-.logo{font-size:55px;filter:drop-shadow(0 0 20px #00dfff);animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-13px)}}
-.tag{color:var(--gold);letter-spacing:4px;font-size:12px;margin:18px 0;font-weight:bold}
-h1{font-size:clamp(30px,7vw,55px);font-weight:900;line-height:1.12;text-shadow:0 0 25px #00bfff99}
-h1 span{display:block;color:#62e8ff;margin-top:8px}
-.sub{color:#e0f5ff;font-size:16px;line-height:1.7;margin:20px 0 28px}
-.language-title{color:#d9f7ff;margin-bottom:13px;font-weight:bold}
-.language-select{padding:14px 25px;color:white;background:#082d49;border:1px solid #62e8ff;border-radius:14px;font-size:16px;outline:none;box-shadow:0 0 20px #00cfff55}
-.next{position:relative;display:block;margin:22px auto 0;padding:17px 45px;border:1px solid #fff1ad;border-radius:17px;color:#071a2b;font-size:17px;font-weight:900;letter-spacing:2px;cursor:pointer;background:linear-gradient(135deg,#fff0a8,#f5bf4c,#ffdf85);box-shadow:0 8px 0 #a16b19,0 0 20px #ffd76a99,0 0 45px #00dfff66,inset 0 2px 8px #ffffff;transition:.25s}
-.next:hover{transform:translateY(-5px);filter:brightness(1.12)}
-.next:active{transform:translateY(4px);background:#04cfff}
-.location{margin-top:35px;color:#bdeeff;font-size:13px;letter-spacing:2px}
-footer{margin-top:20px;color:#b5d6e8;font-size:11px}
-.panel{display:none;position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 30%,#075b83,#031326 70%);overflow-y:auto}
-.loginbox{width:100%;max-width:410px;padding:28px 23px;text-align:center;border:1px solid #55dfff99;border-radius:26px;background:#082b46ee;box-shadow:0 0 45px #00cfff55;margin:auto}
-.loginbox h2{margin:12px 0;color:#6be7ff}
-.loginbox p{color:#d2efff;margin-bottom:15px}
-.field{width:100%;padding:15px;margin:9px 0;border-radius:12px;border:1px solid #4bdfff;background:#031a2d;color:white;font-size:16px;outline:none}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#031326;color:white;min-height:100vh}
+button,input,select{font:inherit}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#03132699,#031326ee),url("https://safaghar.com/uploads/2022/06/large_water-tanks-cleaning-in-nepal.jpg") center/cover}
+.content,.loginbox,.dashbox{width:100%;max-width:750px;margin:auto;padding:25px 20px;border:1px solid #55dfff88;border-radius:24px;background:#06243bee;box-shadow:0 0 35px #00cfff33}
+.logo{font-size:48px;margin-bottom:12px}
+.tag{color:#f5c96b;letter-spacing:3px;font-size:12px;margin:15px}
+h1{font-size:clamp(27px,7vw,48px);line-height:1.2}
+h1 span{display:block;color:#62e8ff}
+.sub{margin:20px 0;color:#dff6ff;line-height:1.6}
+.language-select,.field{width:100%;padding:14px;margin:9px 0;border-radius:12px;border:1px solid #4bdfff;background:#031a2d;color:white;font-size:16px}
+.next{display:block;width:100%;margin:17px auto;padding:16px;border:1px solid #fff1ad;border-radius:14px;color:#071a2b;font-weight:bold;font-size:16px;cursor:pointer;background:linear-gradient(135deg,#fff0a8,#f5bf4c,#ffdf85);box-shadow:0 6px 0 #a16b19,0 0 22px #ffd76a66}
+.next:active{transform:translateY(4px)}
+.location{margin-top:25px;color:#bdeeff;font-size:12px;letter-spacing:2px}
+footer{margin-top:15px;color:#b5d6e8;font-size:11px}
+.panel{display:none;min-height:100vh;padding:20px;background:radial-gradient(circle at 50% 10%,#075b83,#031326 70%)}
+.loginbox{max-width:430px;text-align:center;margin:30px auto}
+.loginbox h2,.dashbox h2{color:#6be7ff;margin:12px 0}
+.loginbox p{color:#d2efff;margin-bottom:12px}
 .field::placeholder{color:#b9dbea}
-.password-wrap{position:relative;width:100%}
-.password-wrap .field{padding-right:70px}
-.eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:#064466;color:#7ceaff;border:1px solid #43dfff;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:13px}
-.link{display:block;background:none;border:0;color:#75e7ff;font-size:15px;cursor:pointer;margin:17px auto}
-.back{margin-top:15px;background:none;border:0;color:#75e7ff;font-size:15px;cursor:pointer}
-.small-note{font-size:12px;color:#b9dbea!important;margin-top:12px}
-@media(max-width:480px){.content{padding:30px 15px}.tag{letter-spacing:2px}.next{padding:16px 40px}.sub{font-size:14px}.loginbox{padding:25px 17px}}
+.link,.back{display:block;margin:15px auto;background:none;border:0;color:#75e7ff;font-size:15px;cursor:pointer}
+.small-note{font-size:12px;color:#b9dbea;margin:12px}
+.password-wrap{display:flex;align-items:center;gap:5px}
+.password-wrap .field{flex:1;min-width:0}
+.eye{background:#064466;color:#7ceaff;border:1px solid #43dfff;border-radius:8px;padding:10px;cursor:pointer}
+.dashbox{max-width:850px;margin:10px auto;padding:22px}
+.dashhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.welcome{color:#c8efff;margin:15px 0}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.menu button,.service-card{padding:18px 10px;border:1px solid #4bdfff88;border-radius:15px;background:linear-gradient(145deg,#0a3b5b,#06243b);color:white;font-size:15px;cursor:pointer}
+.menu button span{display:block;font-size:25px;margin-bottom:8px}
+.section{margin-top:22px;padding:17px;border:1px solid #4bdfff55;border-radius:15px;background:#031a2d99}
+.section h3{color:#6be7ff;margin-bottom:12px}
+.rowline{padding:12px 0;border-bottom:1px solid #ffffff22;line-height:1.6}
+.status{color:#f5c96b;font-weight:bold}
+.hidden{display:none!important}
+@media(max-width:480px){.content,.loginbox,.dashbox{padding:22px 15px}.menu{grid-template-columns:1fr 1fr}.menu button{font-size:13px;padding:15px 5px}}
 </style>
 </head>
-
 <body>
 
 <section class="hero" id="home">
  <div class="content">
   <div class="logo">💧</div>
   <div class="tag">CLEAN • SAFE • PROFESSIONAL</div>
-
-  <h1>ANIL JAMADHADE
-   <span>WATER TANK CLEANING</span>
-  </h1>
-
+  <h1>ANIL JAMADHADE<span>WATER TANK CLEANING</span></h1>
   <p class="sub" id="description"></p>
-
-  <p class="language-title" id="languageLabel"></p>
-
+  <p id="languageLabel"></p>
   <select class="language-select" id="language" onchange="changeLanguage()">
    <option value="en">English</option>
    <option value="mr">मराठी</option>
    <option value="hi">हिंदी</option>
   </select>
-
   <button class="next" id="nextBtn" onclick="showPage('login')"></button>
-
   <div class="location">PUNE • HADAPSAR • MANJARI</div>
   <footer>ANIL JAMADHADE WATER TANK CLEANING SERVICES</footer>
  </div>
 </section>
 
-<!-- LOGIN PAGE -->
 <section class="panel" id="login">
  <div class="loginbox">
   <div class="logo">💧</div>
   <h2 id="welcome"></h2>
   <p id="loginText"></p>
-
   <form onsubmit="loginDemo(event)">
    <input class="field" id="loginEmail" type="email" required>
-
    <div class="password-wrap">
     <input class="field" id="loginPassword" type="password" required>
-    <button class="eye" id="loginEye" type="button" onclick="togglePassword('loginPassword',this)">SHOW</button>
+    <button class="eye" type="button" onclick="togglePassword('loginPassword',this)">SHOW</button>
    </div>
-
-   <button class="next" type="submit" id="loginBtn"></button>
+   <button class="next" id="loginBtn" type="submit"></button>
   </form>
-
   <button class="link" id="registerLink" onclick="showPage('register')"></button>
   <button class="link" id="forgotLink" onclick="forgotDemo()"></button>
   <button class="back" id="backBtn" onclick="showPage('home')"></button>
  </div>
 </section>
 
-<!-- REGISTRATION PAGE -->
 <section class="panel" id="register">
  <div class="loginbox">
   <div class="logo">💧</div>
   <h2 id="registerTitle"></h2>
   <p id="registerSubtitle"></p>
-
   <form onsubmit="registerDemo(event)">
    <input class="field" id="fullName" type="text" required>
-
-   <input class="field" id="mobile" type="tel"
-    pattern="[0-9]{10}" maxlength="10" required>
-
+   <input class="field" id="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" required>
    <input class="field" id="registerEmail" type="email" required>
-
-   <div class="password-wrap">
-    <input class="field" id="regPassword" type="password" minlength="6" required>
-    <button class="eye" type="button" onclick="togglePassword('regPassword',this)">SHOW</button>
-   </div>
-
-   <div class="password-wrap">
-    <input class="field" id="confirmPassword" type="password" minlength="6" required>
-    <button class="eye" type="button" onclick="togglePassword('confirmPassword',this)">SHOW</button>
-   </div>
-
+   <input class="field" id="regPassword" type="password" minlength="6" required>
+   <input class="field" id="confirmPassword" type="password" minlength="6" required>
    <button class="next" id="createAccountBtn" type="submit"></button>
   </form>
-
   <p class="small-note" id="alreadyAccount"></p>
   <button class="link" id="backLogin" onclick="showPage('login')"></button>
+ </div>
+</section>
+
+<section class="panel" id="dashboard">
+ <div class="dashbox">
+  <div class="dashhead">
+   <div><div class="logo">💧</div><h2 id="dashTitle"></h2></div>
+   <button class="link" id="logoutBtn" onclick="logout()"></button>
+  </div>
+  <p class="welcome" id="dashWelcome"></p>
+
+  <div class="menu">
+   <button onclick="openSection('profile')"><span>👤</span><span id="menuProfile"></span></button>
+   <button onclick="openSection('booking')"><span>🧹</span><span id="menuBook"></span></button>
+   <button onclick="openSection('history')"><span>📋</span><span id="menuHistory"></span></button>
+   <button onclick="openSection('status')"><span>📌</span><span id="menuStatus"></span></button>
+  </div>
+
+  <div class="section" id="profileSection">
+   <h3 id="profileTitle"></h3>
+   <div class="rowline"><span id="profileNameLabel"></span>: <b id="profileName"></b></div>
+   <div class="rowline"><span id="profileMobileLabel"></span>: <b id="profileMobile"></b></div>
+   <div class="rowline"><span id="profileEmailLabel"></span>: <b id="profileEmail"></b></div>
+  </div>
+
+  <div class="section hidden" id="bookingSection">
+   <h3 id="bookingTitle"></h3>
+   <form onsubmit="saveBooking(event)">
+    <select class="field" id="service" required>
+     <option value="overhead" id="overheadOption"></option>
+     <option value="underground" id="undergroundOption"></option>
+    </select>
+    <input class="field" id="capacity" type="text" required>
+    <input class="field" id="bookingDate" type="date" required>
+    <input class="field" id="bookingTime" type="time" required>
+    <input class="field" id="bookingAddress" type="text" required>
+    <button class="next" id="submitBooking" type="submit"></button>
+   </form>
+  </div>
+
+  <div class="section hidden" id="historySection">
+   <h3 id="historyTitle"></h3>
+   <div id="bookingList"></div>
+  </div>
+
+  <div class="section hidden" id="statusSection">
+   <h3 id="statusTitle"></h3>
+   <div id="statusList"></div>
+  </div>
  </div>
 </section>
 
@@ -134,171 +156,220 @@ footer{margin-top:20px;color:#b5d6e8;font-size:11px}
 const words={
 en:{
 desc:"Professional Water Tank Cleaning Services. Clean Water. Healthy Life.",
-label:"SELECT YOUR LANGUAGE",next:"NEXT ➜",
-welcome:"Welcome!",login:"Customer Login",
-email:"Email Address",password:"Password",
-show:"SHOW",hide:"HIDE",loginBtn:"LOGIN",
-register:"Create New Account",forgot:"Forgot Password?",
-back:"← Back to Home",
-registerTitle:"Create Account",registerSubtitle:"Customer Registration",
-name:"Full Name",mobile:"Mobile Number",
+label:"SELECT YOUR LANGUAGE",next:"NEXT ➜",welcome:"Welcome!",login:"Customer Login",
+email:"Email Address",password:"Password",loginBtn:"LOGIN",register:"Create New Account",
+forgot:"Forgot Password?",back:"← Back to Home",registerTitle:"Create Account",
+registerSubtitle:"Customer Registration",name:"Full Name",mobile:"Mobile Number",
 createPassword:"Create Password",confirmPassword:"Confirm Password",
-createAccount:"CREATE ACCOUNT",
-already:"Already have an account?",backLogin:"← Back to Login",
-passwordError:"Password and Confirm Password do not match.",
-registerMessage:"Registration form is ready. Firebase connection is still required.",
-loginMessage:"Firebase Login connection is still required.",
-forgotMessage:"Firebase Password Reset connection is still required."
+createAccount:"CREATE ACCOUNT",already:"Already have an account?",backLogin:"← Back to Login",
+passwordError:"Passwords do not match.",registerMessage:"Demo registration completed. Firebase is required for real accounts.",
+loginMessage:"Demo login successful.",forgotMessage:"Firebase password reset is not connected.",
+dashTitle:"Customer Dashboard",logout:"Logout",profile:"My Profile",book:"Book Service",
+history:"My Bookings",status:"Booking Status",profileTitle:"Customer Profile",
+bookingTitle:"Book a Cleaning Service",historyTitle:"Booking History",statusTitle:"Booking Status",
+nameLabel:"Name",mobileLabel:"Mobile",emailLabel:"Email",
+overhead:"Overhead Tank Cleaning - ₹350 / 1000 Litres",
+underground:"Underground Tank Cleaning - ₹800 / 5000 Litres",
+capacity:"Tank Capacity (e.g. 1000 Litres)",date:"Select Cleaning Date",time:"Select Time",
+address:"Full Address",submit:"SUBMIT BOOKING",saved:"Demo booking saved!",
+noBookings:"No bookings yet.",pending:"Pending",booking:"Booking",
+dashWelcome:"Welcome to your customer account."
 },
 mr:{
 desc:"व्यावसायिक वॉटर टँक क्लिनिंग सेवा. स्वच्छ पाणी, निरोगी जीवन.",
-label:"तुमची भाषा निवडा",next:"पुढे चला ➜",
-welcome:"स्वागत आहे!",login:"ग्राहक लॉगिन",
-email:"ईमेल पत्ता",password:"पासवर्ड",
-show:"दाखवा",hide:"लपवा",loginBtn:"लॉगिन",
-register:"नवीन अकाउंट तयार करा",forgot:"पासवर्ड विसरलात?",
-back:"← होम पेजवर जा",
-registerTitle:"अकाउंट तयार करा",registerSubtitle:"ग्राहक नोंदणी",
-name:"पूर्ण नाव",mobile:"मोबाईल नंबर",
-createPassword:"नवीन पासवर्ड तयार करा",confirmPassword:"पासवर्ड पुन्हा टाका",
-createAccount:"अकाउंट तयार करा",
-already:"आधीच अकाउंट आहे?",backLogin:"← लॉगिनवर जा",
-passwordError:"पासवर्ड आणि कन्फर्म पासवर्ड जुळत नाहीत.",
-registerMessage:"नोंदणी फॉर्म तयार आहे. प्रत्यक्ष अकाउंटसाठी Firebase जोडणे बाकी आहे.",
-loginMessage:"प्रत्यक्ष लॉगिनसाठी Firebase जोडणे बाकी आहे.",
-forgotMessage:"पासवर्ड रीसेट करण्यासाठी Firebase जोडणे बाकी आहे."
+label:"तुमची भाषा निवडा",next:"पुढे चला ➜",welcome:"स्वागत आहे!",login:"ग्राहक लॉगिन",
+email:"ईमेल पत्ता",password:"पासवर्ड",loginBtn:"लॉगिन",register:"नवीन अकाउंट तयार करा",
+forgot:"पासवर्ड विसरलात?",back:"← होम पेजवर जा",registerTitle:"अकाउंट तयार करा",
+registerSubtitle:"ग्राहक नोंदणी",name:"पूर्ण नाव",mobile:"मोबाईल नंबर",
+createPassword:"नवीन पासवर्ड",confirmPassword:"पासवर्ड पुन्हा टाका",
+createAccount:"अकाउंट तयार करा",already:"आधीच अकाउंट आहे?",backLogin:"← लॉगिनवर जा",
+passwordError:"दोन्ही पासवर्ड जुळत नाहीत.",registerMessage:"डेमो नोंदणी पूर्ण झाली. खऱ्या अकाउंटसाठी Firebase जोडणे आवश्यक आहे.",
+loginMessage:"डेमो लॉगिन यशस्वी.",forgotMessage:"Firebase पासवर्ड रीसेट जोडलेले नाही.",
+dashTitle:"ग्राहक डॅशबोर्ड",logout:"लॉगआउट",profile:"माझी माहिती",book:"सेवा बुक करा",
+history:"माझी बुकिंग",status:"बुकिंग स्थिती",profileTitle:"ग्राहकाची माहिती",
+bookingTitle:"क्लिनिंग सेवा बुक करा",historyTitle:"बुकिंग इतिहास",statusTitle:"बुकिंग स्थिती",
+nameLabel:"नाव",mobileLabel:"मोबाईल",emailLabel:"ईमेल",
+overhead:"ओव्हरहेड टँक क्लिनिंग - ₹350 / 1000 लिटर",
+underground:"अंडरग्राउंड टँक क्लिनिंग - ₹800 / 5000 लिटर",
+capacity:"टाकीची क्षमता (उदा. 1000 लिटर)",date:"क्लिनिंगची तारीख निवडा",time:"वेळ निवडा",
+address:"पूर्ण पत्ता",submit:"बुकिंग सबमिट करा",saved:"डेमो बुकिंग सेव्ह झाली!",
+noBookings:"अजून बुकिंग नाही.",pending:"प्रलंबित",booking:"बुकिंग",
+dashWelcome:"तुमच्या ग्राहक खात्यात स्वागत आहे."
 },
 hi:{
 desc:"प्रोफेशनल वाटर टैंक क्लीनिंग सेवा. स्वच्छ पानी, स्वस्थ जीवन.",
-label:"अपनी भाषा चुनें",next:"आगे बढ़ें ➜",
-welcome:"स्वागत है!",login:"ग्राहक लॉगिन",
-email:"ईमेल पता",password:"पासवर्ड",
-show:"दिखाएं",hide:"छिपाएं",loginBtn:"लॉगिन",
-register:"नया अकाउंट बनाएं",forgot:"पासवर्ड भूल गए?",
-back:"← होम पेज पर जाएं",
-registerTitle:"अकाउंट बनाएं",registerSubtitle:"ग्राहक पंजीकरण",
-name:"पूरा नाम",mobile:"मोबाइल नंबर",
+label:"अपनी भाषा चुनें",next:"आगे बढ़ें ➜",welcome:"स्वागत है!",login:"ग्राहक लॉगिन",
+email:"ईमेल पता",password:"पासवर्ड",loginBtn:"लॉगिन",register:"नया अकाउंट बनाएं",
+forgot:"पासवर्ड भूल गए?",back:"← होम पेज पर जाएं",registerTitle:"अकाउंट बनाएं",
+registerSubtitle:"ग्राहक पंजीकरण",name:"पूरा नाम",mobile:"मोबाइल नंबर",
 createPassword:"पासवर्ड बनाएं",confirmPassword:"पासवर्ड दोबारा लिखें",
-createAccount:"अकाउंट बनाएं",
-already:"पहले से अकाउंट है?",backLogin:"← लॉगिन पर जाएं",
-passwordError:"पासवर्ड और कन्फर्म पासवर्ड मेल नहीं खाते।",
-registerMessage:"रजिस्ट्रेशन फॉर्म तैयार है। अकाउंट बनाने के लिए Firebase जोड़ना बाकी है।",
-loginMessage:"लॉगिन के लिए Firebase जोड़ना बाकी है।",
-forgotMessage:"पासवर्ड रीसेट के लिए Firebase जोड़ना बाकी है।"
+createAccount:"अकाउंट बनाएं",already:"पहले से अकाउंट है?",backLogin:"← लॉगिन पर जाएं",
+passwordError:"दोनों पासवर्ड मेल नहीं खाते।",registerMessage:"डेमो पंजीकरण पूरा हुआ। असली अकाउंट के लिए Firebase जरूरी है।",
+loginMessage:"डेमो लॉगिन सफल।",forgotMessage:"Firebase पासवर्ड रीसेट जुड़ा नहीं है।",
+dashTitle:"ग्राहक डैशबोर्ड",logout:"लॉगआउट",profile:"मेरी जानकारी",book:"सेवा बुक करें",
+history:"मेरी बुकिंग",status:"बुकिंग स्थिति",profileTitle:"ग्राहक प्रोफाइल",
+bookingTitle:"क्लीनिंग सेवा बुक करें",historyTitle:"बुकिंग इतिहास",statusTitle:"बुकिंग स्थिति",
+nameLabel:"नाम",mobileLabel:"मोबाइल",emailLabel:"ईमेल",
+overhead:"ओवरहेड टैंक क्लीनिंग - ₹350 / 1000 लीटर",
+underground:"अंडरग्राउंड टैंक क्लीनिंग - ₹800 / 5000 लीटर",
+capacity:"टैंक की क्षमता (जैसे 1000 लीटर)",date:"क्लीनिंग की तारीख",time:"समय चुनें",
+address:"पूरा पता",submit:"बुकिंग सबमिट करें",saved:"डेमो बुकिंग सेव हो गई!",
+noBookings:"अभी कोई बुकिंग नहीं है।",pending:"लंबित",booking:"बुकिंग",
+dashWelcome:"आपके ग्राहक खाते में स्वागत है।"
 }
 };
 
-let currentLanguage="en";
+let lang=localStorage.getItem("websiteLanguage")||"en";
+let customer=JSON.parse(localStorage.getItem("demoCustomer")||"null");
 
+function t(key){return words[lang][key]||key}
+function set(id,value){document.getElementById(id).textContent=value}
 function applyLanguage(){
- const w=words[currentLanguage];
-
- document.documentElement.lang=currentLanguage;
-
- const setText=(id,value)=>{
-  document.getElementById(id).innerText=value;
+ document.documentElement.lang=lang;
+ const ids={
+ description:"desc",languageLabel:"label",nextBtn:"next",
+ welcome:"welcome",loginText:"login",loginEmail:"email",
+ loginPassword:"password",loginBtn:"loginBtn",registerLink:"register",
+ forgotLink:"forgot",backBtn:"back",registerTitle:"registerTitle",
+ registerSubtitle:"registerSubtitle",fullName:"name",mobile:"mobile",
+ registerEmail:"email",regPassword:"createPassword",
+ confirmPassword:"confirmPassword",createAccountBtn:"createAccount",
+ alreadyAccount:"already",backLogin:"backLogin",
+ dashTitle:"dashTitle",logoutBtn:"logout",dashWelcome:"dashWelcome",
+ menuProfile:"profile",menuBook:"book",menuHistory:"history",menuStatus:"status",
+ profileTitle:"profileTitle",bookingTitle:"bookingTitle",
+ historyTitle:"historyTitle",statusTitle:"statusTitle",
+ profileNameLabel:"nameLabel",profileMobileLabel:"mobileLabel",
+ profileEmailLabel:"emailLabel",capacity:"capacity",bookingDate:"date",
+ bookingTime:"time",bookingAddress:"address",submitBooking:"submit"
  };
-
- setText("description",w.desc);
- setText("languageLabel",w.label);
- setText("nextBtn",w.next);
- setText("welcome",w.welcome);
- setText("loginText",w.login);
- setText("loginBtn",w.loginBtn);
- setText("registerLink",w.register);
- setText("forgotLink",w.forgot);
- setText("backBtn",w.back);
- setText("registerTitle",w.registerTitle);
- setText("registerSubtitle",w.registerSubtitle);
- setText("createAccountBtn",w.createAccount);
- setText("alreadyAccount",w.already);
- setText("backLogin",w.backLogin);
-
- document.getElementById("loginEmail").placeholder=w.email;
- document.getElementById("loginPassword").placeholder=w.password;
- document.getElementById("fullName").placeholder=w.name;
- document.getElementById("mobile").placeholder=w.mobile;
- document.getElementById("registerEmail").placeholder=w.email;
- document.getElementById("regPassword").placeholder=w.createPassword;
- document.getElementById("confirmPassword").placeholder=w.confirmPassword;
-
- document.querySelectorAll(".eye").forEach(btn=>{
-  const input=document.getElementById(
-   btn.parentElement.querySelector("input").id
-  );
-  btn.innerText=input.type==="password"?w.show:w.hide;
- });
+ for(const id in ids){
+  const el=document.getElementById(id);
+  if(el){
+   if(el.tagName==="INPUT")el.placeholder=t(ids[id]);
+   else set(id,t(ids[id]));
+  }
+ }
+ set("overheadOption",t("overhead"));
+ set("undergroundOption",t("underground"));
+ if(customer)showProfile();
 }
 
 function changeLanguage(){
- currentLanguage=document.getElementById("language").value;
- localStorage.setItem("websiteLanguage",currentLanguage);
+ lang=document.getElementById("language").value;
+ localStorage.setItem("websiteLanguage",lang);
  applyLanguage();
 }
 
 function showPage(page){
  document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
  document.getElementById("home").style.display="none";
-
- if(page==="home"){
-  document.getElementById("home").style.display="flex";
- }else{
-  document.getElementById(page).style.display="flex";
- }
-
+ if(page==="home")document.getElementById("home").style.display="flex";
+ else document.getElementById(page).style.display="block";
  applyLanguage();
+}
+
+function registerDemo(e){
+ e.preventDefault();
+ const p=document.getElementById("regPassword").value;
+ const cp=document.getElementById("confirmPassword").value;
+ if(p!==cp){alert(t("passwordError"));return}
+ customer={
+  name:document.getElementById("fullName").value,
+  mobile:document.getElementById("mobile").value,
+  email:document.getElementById("registerEmail").value,
+  password:p
+ };
+ localStorage.setItem("demoCustomer",JSON.stringify(customer));
+ alert(t("registerMessage"));
+ showDashboard();
+}
+
+function loginDemo(e){
+ e.preventDefault();
+ const email=document.getElementById("loginEmail").value;
+ const password=document.getElementById("loginPassword").value;
+ if(!customer||customer.email!==email||customer.password!==password){
+  alert("Demo account not found. Please register first.");
+  return;
+ }
+ showDashboard();
+}
+
+function forgotDemo(){alert(t("forgotMessage"))}
+
+function showDashboard(){
+ showPage("dashboard");
+ showProfile();
+ openSection("profile");
+}
+
+function showProfile(){
+ if(!customer)return;
+ set("profileName",customer.name);
+ set("profileMobile",customer.mobile);
+ set("profileEmail",customer.email);
+}
+
+function openSection(name){
+ ["profile","booking","history","status"].forEach(x=>{
+  document.getElementById(x+"Section").classList.add("hidden");
+ });
+ document.getElementById(name+"Section").classList.remove("hidden");
+ if(name==="history"||name==="status")renderBookings(name);
+}
+
+function saveBooking(e){
+ e.preventDefault();
+ const bookings=JSON.parse(localStorage.getItem("demoBookings")||"[]");
+ bookings.push({
+  service:document.getElementById("service").selectedOptions[0].text,
+  capacity:document.getElementById("capacity").value,
+  date:document.getElementById("bookingDate").value,
+  time:document.getElementById("bookingTime").value,
+  address:document.getElementById("bookingAddress").value,
+  email:customer.email,
+  status:t("pending")
+ });
+ localStorage.setItem("demoBookings",JSON.stringify(bookings));
+ alert(t("saved"));
+ e.target.reset();
+ openSection("history");
+}
+
+function renderBookings(type){
+ const bookings=JSON.parse(localStorage.getItem("demoBookings")||"[]")
+ .filter(b=>customer&&b.email===customer.email);
+ const target=document.getElementById(type==="history"?"bookingList":"statusList");
+ target.innerHTML="";
+ if(!bookings.length){target.textContent=t("noBookings");return}
+ bookings.forEach((b,i)=>{
+  const div=document.createElement("div");
+  div.className="rowline";
+  const title=document.createElement("b");
+  title.textContent=t("booking")+" #"+(i+1);
+  const details=document.createElement("p");
+  details.textContent=b.service+" | "+b.capacity+" | "+b.date+" | "+b.time;
+  const status=document.createElement("p");
+  status.className="status";
+  status.textContent=b.status;
+  div.append(title,details,status);
+  target.appendChild(div);
+ });
+}
+
+function logout(){
+ showPage("home");
 }
 
 function togglePassword(id,button){
  const input=document.getElementById(id);
- const w=words[currentLanguage];
-
- if(input.type==="password"){
-  input.type="text";
-  button.innerText=w.hide;
- }else{
-  input.type="password";
-  button.innerText=w.show;
- }
+ input.type=input.type==="password"?"text":"password";
+ button.textContent=input.type==="password"?"SHOW":"HIDE";
 }
 
-function registerDemo(event){
- event.preventDefault();
-
- const w=words[currentLanguage];
- const password=document.getElementById("regPassword").value;
- const confirm=document.getElementById("confirmPassword").value;
-
- if(password!==confirm){
-  alert(w.passwordError);
-  return;
- }
-
- alert(w.registerMessage);
-}
-
-function loginDemo(event){
- event.preventDefault();
- alert(words[currentLanguage].loginMessage);
-}
-
-function forgotDemo(){
- alert(words[currentLanguage].forgotMessage);
-}
-
-/* LOAD SAVED HOME PAGE LANGUAGE */
-const savedLanguage=localStorage.getItem("websiteLanguage");
-
-if(savedLanguage && words[savedLanguage]){
- currentLanguage=savedLanguage;
-}else{
- currentLanguage="en";
- localStorage.setItem("websiteLanguage","en");
-}
-
-document.getElementById("language").value=currentLanguage;
+document.getElementById("language").value=lang;
 applyLanguage();
 </script>
-
 </body>
 </html>
