@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIL JAMADHADE | Water Tank Cleaning</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#031326;color:white;
+ min-height:100vh;overflow-x:hidden;
+}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ padding:30px 18px;position:relative;overflow:hidden;
+ background:
+ radial-gradient(circle at 50% 45%,#075b83 0%,transparent 42%),
+ linear-gradient(145deg,#020817,#062b4c 55%,#00101f);
+}
+.hero:before,.hero:after{
+ content:"";position:absolute;border-radius:50%;
+ border:1px solid #36d9ff55;
+ width:330px;height:330px;
+ animation:wave 8s infinite linear;
+}
+.hero:after{width:500px;height:500px;animation-delay:2s}
+@keyframes wave{
+ from{transform:scale(.7) rotate(0deg);opacity:.7}
+ to{transform:scale(1.5) rotate(360deg);opacity:0}
+}
+.content{position:relative;z-index:2;max-width:650px}
+.drop{font-size:65px;filter:drop-shadow(0 0 22px #00cfff);animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-15px)}}
+.tag{color:#69e5ff;letter-spacing:4px;font-size:12px;margin:18px 0}
+h1{font-size:clamp(32px,8vw,58px);font-weight:900;line-height:1.1;text-shadow:0 0 25px #00bfff88}
+h1 span{color:#50dcff}
+.sub{color:#c4e7f5;margin:18px 0 28px;line-height:1.7}
+select{
+ background:#102e48;color:white;border:1px solid #49dfff;
+ padding:14px 20px;border-radius:12px;font-size:16px;
+ outline:none;box-shadow:0 0 18px #00bfff44;
+}
+.next{
+ display:block;margin:30px auto 0;padding:17px 55px;
+ border:1px solid #8af0ff;border-radius:16px;
+ color:white;font-size:18px;font-weight:bold;
+ letter-spacing:2px;cursor:pointer;
+ background:linear-gradient(135deg,#087eb5,#04c9e8,#07558b);
+ box-shadow:0 8px 0 #03436b,0 0 25px #00cfff99,inset 0 2px 8px #ffffff77;
+ transition:.25s;position:relative;
+}
+.next:hover{
+ transform:translateY(-5px) scale(1.06);
+ box-shadow:0 12px 0 #03436b,0 0 45px #00dfff;
+}
+.next:active{transform:translateY(5px);box-shadow:0 2px 0 #03436b}
+.location{margin-top:35px;color:#91b9cc;font-size:13px}
+.panel{
+ display:none;position:fixed;inset:0;z-index:5;
+ background:linear-gradient(145deg,#031326,#075078);
+ align-items:center;justify-content:center;padding:25px;
+}
+.loginbox{
+ width:100%;max-width:390px;padding:30px 22px;
+ text-align:center;border:1px solid #4bdfff88;
+ border-radius:24px;background:#092b45dd;
+ box-shadow:0 0 45px #00bfff55;
+}
+.loginbox h2{margin:15px 0;color:#6be7ff}
+.loginbox p{color:#c5e7f5;margin-bottom:20px}
+.loginbox input{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:10px;border:1px solid #4bdfff;
+ background:#061b30;color:white;font-size:16px;
+}
+.back{margin-top:20px;background:none;border:0;color:#75e7ff;font-size:15px;cursor:pointer}
+footer{margin-top:20px;color:#9cc5d8;font-size:12px}
+</style>
+</head>
+<body>
+
+<section class="hero" id="home">
+ <div class="content">
+  <div class="drop">💧</div>
+  <div class="tag">CLEAN • SAFE • PROFESSIONAL</div>
+  <h1>ANIL JAMADHADE<br><span>WATER TANK CLEANING</span></h1>
+  <p class="sub" id="description">
+   Professional Water Tank Cleaning Services.<br>
+   Clean Water. Healthy Life.
+  </p>
+  <p style="margin-bottom:12px;color:#bdefff" id="languageLabel">Select Your Language</p>
+  <select id="language" onchange="changeLanguage()">
+   <option value="en">English</option>
+   <option value="mr">मराठी</option>
+   <option value="hi">हिंदी</option>
+  </select>
+  <button class="next" id="nextBtn" onclick="goNext()">NEXT&nbsp; ➜</button>
+  <div class="location">PUNE • HADAPSAR • MANJARI</div>
+  <footer>ANIL JAMADHADE WATER TANK CLEANING SERVICES</footer>
+ </div>
+</section>
+
+<section class="panel" id="login">
+ <div class="loginbox">
+  <div class="drop">💧</div>
+  <h2 id="welcome">Welcome!</h2>
+  <p id="loginText">Customer Login</p>
+  <input type="email" placeholder="Email Address">
+  <input type="password" placeholder="Password">
+  <button class="next" id="loginBtn" onclick="alert('Login system will be connected in the next step.')">LOGIN</button>
+  <p style="margin-top:18px" id="register">Create New Account</p>
+  <p id="forgot">Forgot Password?</p>
+  <button class="back" onclick="goBack()" id="backBtn">← Back to Home</button>
+ </div>
+</section>
+
+<script>
+const words={
+ en:{desc:"Professional Water Tank Cleaning Services. Clean Water. Healthy Life.",label:"Select Your Language",next:"NEXT ➜",welcome:"Welcome!",login:"Customer Login",button:"LOGIN",register:"Create New Account",forgot:"Forgot Password?",back:"← Back to Home"},
+ mr:{desc:"व्यावसायिक वॉटर टँक क्लिनिंग सेवा. स्वच्छ पाणी, निरोगी जीवन.",label:"तुमची भाषा निवडा",next:"पुढे चला ➜",welcome:"स्वागत आहे!",login:"कस्टमर लॉगिन",button:"लॉगिन",register:"नवीन अकाउंट तयार करा",forgot:"पासवर्ड विसरलात?",back:"← होम पेजवर जा"},
+ hi:{desc:"प्रोफेशनल वाटर टैंक क्लीनिंग सेवा. स्वच्छ पानी, स्वस्थ जीवन.",label:"अपनी भाषा चुनें",next:"आगे बढ़ें ➜",welcome:"स्वागत है!",login:"कस्टमर लॉगिन",button:"लॉगिन",register:"नया अकाउंट बनाएं",forgot:"पासवर्ड भूल गए?",back:"← होम पेज पर जाएं"}
+};
+function changeLanguage(){
+ const w=words[document.getElementById("language").value];
+ document.getElementById("description").innerText=w.desc;
+ document.getElementById("languageLabel").innerText=w.label;
+ document.getElementById("nextBtn").innerText=w.next;
+ document.getElementById("welcome").innerText=w.welcome;
+ document.getElementById("loginText").innerText=w.login;
+ document.getElementById("loginBtn").innerText=w.button;
+ document.getElementById("register").innerText=w.register;
+ document.getElementById("forgot").innerText=w.forgot;
+ document.getElementById("backBtn").innerText=w.back;
+ localStorage.setItem("websiteLanguage",document.getElementById("language").value);
+}
+function goNext(){
+ document.getElementById("home").style.display="none";
+ document.getElementById("login").style.display="flex";
+}
+function goBack(){
+ document.getElementById("login").style.display="none";
+ document.getElementById("home").style.display="flex";
+}
+const saved=localStorage.getItem("websiteLanguage");
+if(saved && words[saved]){
+ document.getElementById("language").value=saved;
+ changeLanguage();
+}
+</script>
+</body>
+</html>
