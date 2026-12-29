@@ -1,375 +1,44 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#031326">
-<title>ANIL JAMADHADE | Water Tank Cleaning</title>
+<html lang="mr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANIL JAMADHADE | Water Tank Cleaning</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#031326;color:white;min-height:100vh}
-button,input,select{font:inherit}
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#03132699,#031326ee),url("https://safaghar.com/uploads/2022/06/large_water-tanks-cleaning-in-nepal.jpg") center/cover}
-.content,.loginbox,.dashbox{width:100%;max-width:750px;margin:auto;padding:25px 20px;border:1px solid #55dfff88;border-radius:24px;background:#06243bee;box-shadow:0 0 35px #00cfff33}
-.logo{font-size:48px;margin-bottom:12px}
-.tag{color:#f5c96b;letter-spacing:3px;font-size:12px;margin:15px}
-h1{font-size:clamp(27px,7vw,48px);line-height:1.2}
-h1 span{display:block;color:#62e8ff}
-.sub{margin:20px 0;color:#dff6ff;line-height:1.6}
-.language-select,.field{width:100%;padding:14px;margin:9px 0;border-radius:12px;border:1px solid #4bdfff;background:#031a2d;color:white;font-size:16px}
-.next{display:block;width:100%;margin:17px auto;padding:16px;border:1px solid #fff1ad;border-radius:14px;color:#071a2b;font-weight:bold;font-size:16px;cursor:pointer;background:linear-gradient(135deg,#fff0a8,#f5bf4c,#ffdf85);box-shadow:0 6px 0 #a16b19,0 0 22px #ffd76a66}
-.next:active{transform:translateY(4px)}
-.location{margin-top:25px;color:#bdeeff;font-size:12px;letter-spacing:2px}
-footer{margin-top:15px;color:#b5d6e8;font-size:11px}
-.panel{display:none;min-height:100vh;padding:20px;background:radial-gradient(circle at 50% 10%,#075b83,#031326 70%)}
-.loginbox{max-width:430px;text-align:center;margin:30px auto}
-.loginbox h2,.dashbox h2{color:#6be7ff;margin:12px 0}
-.loginbox p{color:#d2efff;margin-bottom:12px}
-.field::placeholder{color:#b9dbea}
-.link,.back{display:block;margin:15px auto;background:none;border:0;color:#75e7ff;font-size:15px;cursor:pointer}
-.small-note{font-size:12px;color:#b9dbea;margin:12px}
-.password-wrap{display:flex;align-items:center;gap:5px}
-.password-wrap .field{flex:1;min-width:0}
-.eye{background:#064466;color:#7ceaff;border:1px solid #43dfff;border-radius:8px;padding:10px;cursor:pointer}
-.dashbox{max-width:850px;margin:10px auto;padding:22px}
-.dashhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.welcome{color:#c8efff;margin:15px 0}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
-.menu button,.service-card{padding:18px 10px;border:1px solid #4bdfff88;border-radius:15px;background:linear-gradient(145deg,#0a3b5b,#06243b);color:white;font-size:15px;cursor:pointer}
-.menu button span{display:block;font-size:25px;margin-bottom:8px}
-.section{margin-top:22px;padding:17px;border:1px solid #4bdfff55;border-radius:15px;background:#031a2d99}
-.section h3{color:#6be7ff;margin-bottom:12px}
-.rowline{padding:12px 0;border-bottom:1px solid #ffffff22;line-height:1.6}
-.status{color:#f5c96b;font-weight:bold}
-.hidden{display:none!important}
-@media(max-width:480px){.content,.loginbox,.dashbox{padding:22px 15px}.menu{grid-template-columns:1fr 1fr}.menu button{font-size:13px;padding:15px 5px}}
-</style>
-</head>
-<body>
-
-<section class="hero" id="home">
- <div class="content">
-  <div class="logo">💧</div>
-  <div class="tag">CLEAN • SAFE • PROFESSIONAL</div>
-  <h1>ANIL JAMADHADE<span>WATER TANK CLEANING</span></h1>
-  <p class="sub" id="description"></p>
-  <p id="languageLabel"></p>
-  <select class="language-select" id="language" onchange="changeLanguage()">
-   <option value="en">English</option>
-   <option value="mr">मराठी</option>
-   <option value="hi">हिंदी</option>
-  </select>
-  <button class="next" id="nextBtn" onclick="showPage('login')"></button>
-  <div class="location">PUNE • HADAPSAR • MANJARI</div>
-  <footer>ANIL JAMADHADE WATER TANK CLEANING SERVICES</footer>
- </div>
-</section>
-
-<section class="panel" id="login">
- <div class="loginbox">
-  <div class="logo">💧</div>
-  <h2 id="welcome"></h2>
-  <p id="loginText"></p>
-  <form onsubmit="loginDemo(event)">
-   <input class="field" id="loginEmail" type="email" required>
-   <div class="password-wrap">
-    <input class="field" id="loginPassword" type="password" required>
-    <button class="eye" type="button" onclick="togglePassword('loginPassword',this)">SHOW</button>
-   </div>
-   <button class="next" id="loginBtn" type="submit"></button>
-  </form>
-  <button class="link" id="registerLink" onclick="showPage('register')"></button>
-  <button class="link" id="forgotLink" onclick="forgotDemo()"></button>
-  <button class="back" id="backBtn" onclick="showPage('home')"></button>
- </div>
-</section>
-
-<section class="panel" id="register">
- <div class="loginbox">
-  <div class="logo">💧</div>
-  <h2 id="registerTitle"></h2>
-  <p id="registerSubtitle"></p>
-  <form onsubmit="registerDemo(event)">
-   <input class="field" id="fullName" type="text" required>
-   <input class="field" id="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" required>
-   <input class="field" id="registerEmail" type="email" required>
-   <input class="field" id="regPassword" type="password" minlength="6" required>
-   <input class="field" id="confirmPassword" type="password" minlength="6" required>
-   <button class="next" id="createAccountBtn" type="submit"></button>
-  </form>
-  <p class="small-note" id="alreadyAccount"></p>
-  <button class="link" id="backLogin" onclick="showPage('login')"></button>
- </div>
-</section>
-
-<section class="panel" id="dashboard">
- <div class="dashbox">
-  <div class="dashhead">
-   <div><div class="logo">💧</div><h2 id="dashTitle"></h2></div>
-   <button class="link" id="logoutBtn" onclick="logout()"></button>
-  </div>
-  <p class="welcome" id="dashWelcome"></p>
-
-  <div class="menu">
-   <button onclick="openSection('profile')"><span>👤</span><span id="menuProfile"></span></button>
-   <button onclick="openSection('booking')"><span>🧹</span><span id="menuBook"></span></button>
-   <button onclick="openSection('history')"><span>📋</span><span id="menuHistory"></span></button>
-   <button onclick="openSection('status')"><span>📌</span><span id="menuStatus"></span></button>
-  </div>
-
-  <div class="section" id="profileSection">
-   <h3 id="profileTitle"></h3>
-   <div class="rowline"><span id="profileNameLabel"></span>: <b id="profileName"></b></div>
-   <div class="rowline"><span id="profileMobileLabel"></span>: <b id="profileMobile"></b></div>
-   <div class="rowline"><span id="profileEmailLabel"></span>: <b id="profileEmail"></b></div>
-  </div>
-
-  <div class="section hidden" id="bookingSection">
-   <h3 id="bookingTitle"></h3>
-   <form onsubmit="saveBooking(event)">
-    <select class="field" id="service" required>
-     <option value="overhead" id="overheadOption"></option>
-     <option value="underground" id="undergroundOption"></option>
-    </select>
-    <input class="field" id="capacity" type="text" required>
-    <input class="field" id="bookingDate" type="date" required>
-    <input class="field" id="bookingTime" type="time" required>
-    <input class="field" id="bookingAddress" type="text" required>
-    <button class="next" id="submitBooking" type="submit"></button>
-   </form>
-  </div>
-
-  <div class="section hidden" id="historySection">
-   <h3 id="historyTitle"></h3>
-   <div id="bookingList"></div>
-  </div>
-
-  <div class="section hidden" id="statusSection">
-   <h3 id="statusTitle"></h3>
-   <div id="statusList"></div>
-  </div>
- </div>
-</section>
-
-<script>
-const words={
-en:{
-desc:"Professional Water Tank Cleaning Services. Clean Water. Healthy Life.",
-label:"SELECT YOUR LANGUAGE",next:"NEXT ➜",welcome:"Welcome!",login:"Customer Login",
-email:"Email Address",password:"Password",loginBtn:"LOGIN",register:"Create New Account",
-forgot:"Forgot Password?",back:"← Back to Home",registerTitle:"Create Account",
-registerSubtitle:"Customer Registration",name:"Full Name",mobile:"Mobile Number",
-createPassword:"Create Password",confirmPassword:"Confirm Password",
-createAccount:"CREATE ACCOUNT",already:"Already have an account?",backLogin:"← Back to Login",
-passwordError:"Passwords do not match.",registerMessage:"Demo registration completed. Firebase is required for real accounts.",
-loginMessage:"Demo login successful.",forgotMessage:"Firebase password reset is not connected.",
-dashTitle:"Customer Dashboard",logout:"Logout",profile:"My Profile",book:"Book Service",
-history:"My Bookings",status:"Booking Status",profileTitle:"Customer Profile",
-bookingTitle:"Book a Cleaning Service",historyTitle:"Booking History",statusTitle:"Booking Status",
-nameLabel:"Name",mobileLabel:"Mobile",emailLabel:"Email",
-overhead:"Overhead Tank Cleaning - ₹350 / 1000 Litres",
-underground:"Underground Tank Cleaning - ₹800 / 5000 Litres",
-capacity:"Tank Capacity (e.g. 1000 Litres)",date:"Select Cleaning Date",time:"Select Time",
-address:"Full Address",submit:"SUBMIT BOOKING",saved:"Demo booking saved!",
-noBookings:"No bookings yet.",pending:"Pending",booking:"Booking",
-dashWelcome:"Welcome to your customer account."
-},
-mr:{
-desc:"व्यावसायिक वॉटर टँक क्लिनिंग सेवा. स्वच्छ पाणी, निरोगी जीवन.",
-label:"तुमची भाषा निवडा",next:"पुढे चला ➜",welcome:"स्वागत आहे!",login:"ग्राहक लॉगिन",
-email:"ईमेल पत्ता",password:"पासवर्ड",loginBtn:"लॉगिन",register:"नवीन अकाउंट तयार करा",
-forgot:"पासवर्ड विसरलात?",back:"← होम पेजवर जा",registerTitle:"अकाउंट तयार करा",
-registerSubtitle:"ग्राहक नोंदणी",name:"पूर्ण नाव",mobile:"मोबाईल नंबर",
-createPassword:"नवीन पासवर्ड",confirmPassword:"पासवर्ड पुन्हा टाका",
-createAccount:"अकाउंट तयार करा",already:"आधीच अकाउंट आहे?",backLogin:"← लॉगिनवर जा",
-passwordError:"दोन्ही पासवर्ड जुळत नाहीत.",registerMessage:"डेमो नोंदणी पूर्ण झाली. खऱ्या अकाउंटसाठी Firebase जोडणे आवश्यक आहे.",
-loginMessage:"डेमो लॉगिन यशस्वी.",forgotMessage:"Firebase पासवर्ड रीसेट जोडलेले नाही.",
-dashTitle:"ग्राहक डॅशबोर्ड",logout:"लॉगआउट",profile:"माझी माहिती",book:"सेवा बुक करा",
-history:"माझी बुकिंग",status:"बुकिंग स्थिती",profileTitle:"ग्राहकाची माहिती",
-bookingTitle:"क्लिनिंग सेवा बुक करा",historyTitle:"बुकिंग इतिहास",statusTitle:"बुकिंग स्थिती",
-nameLabel:"नाव",mobileLabel:"मोबाईल",emailLabel:"ईमेल",
-overhead:"ओव्हरहेड टँक क्लिनिंग - ₹350 / 1000 लिटर",
-underground:"अंडरग्राउंड टँक क्लिनिंग - ₹800 / 5000 लिटर",
-capacity:"टाकीची क्षमता (उदा. 1000 लिटर)",date:"क्लिनिंगची तारीख निवडा",time:"वेळ निवडा",
-address:"पूर्ण पत्ता",submit:"बुकिंग सबमिट करा",saved:"डेमो बुकिंग सेव्ह झाली!",
-noBookings:"अजून बुकिंग नाही.",pending:"प्रलंबित",booking:"बुकिंग",
-dashWelcome:"तुमच्या ग्राहक खात्यात स्वागत आहे."
-},
-hi:{
-desc:"प्रोफेशनल वाटर टैंक क्लीनिंग सेवा. स्वच्छ पानी, स्वस्थ जीवन.",
-label:"अपनी भाषा चुनें",next:"आगे बढ़ें ➜",welcome:"स्वागत है!",login:"ग्राहक लॉगिन",
-email:"ईमेल पता",password:"पासवर्ड",loginBtn:"लॉगिन",register:"नया अकाउंट बनाएं",
-forgot:"पासवर्ड भूल गए?",back:"← होम पेज पर जाएं",registerTitle:"अकाउंट बनाएं",
-registerSubtitle:"ग्राहक पंजीकरण",name:"पूरा नाम",mobile:"मोबाइल नंबर",
-createPassword:"पासवर्ड बनाएं",confirmPassword:"पासवर्ड दोबारा लिखें",
-createAccount:"अकाउंट बनाएं",already:"पहले से अकाउंट है?",backLogin:"← लॉगिन पर जाएं",
-passwordError:"दोनों पासवर्ड मेल नहीं खाते।",registerMessage:"डेमो पंजीकरण पूरा हुआ। असली अकाउंट के लिए Firebase जरूरी है।",
-loginMessage:"डेमो लॉगिन सफल।",forgotMessage:"Firebase पासवर्ड रीसेट जुड़ा नहीं है।",
-dashTitle:"ग्राहक डैशबोर्ड",logout:"लॉगआउट",profile:"मेरी जानकारी",book:"सेवा बुक करें",
-history:"मेरी बुकिंग",status:"बुकिंग स्थिति",profileTitle:"ग्राहक प्रोफाइल",
-bookingTitle:"क्लीनिंग सेवा बुक करें",historyTitle:"बुकिंग इतिहास",statusTitle:"बुकिंग स्थिति",
-nameLabel:"नाम",mobileLabel:"मोबाइल",emailLabel:"ईमेल",
-overhead:"ओवरहेड टैंक क्लीनिंग - ₹350 / 1000 लीटर",
-underground:"अंडरग्राउंड टैंक क्लीनिंग - ₹800 / 5000 लीटर",
-capacity:"टैंक की क्षमता (जैसे 1000 लीटर)",date:"क्लीनिंग की तारीख",time:"समय चुनें",
-address:"पूरा पता",submit:"बुकिंग सबमिट करें",saved:"डेमो बुकिंग सेव हो गई!",
-noBookings:"अभी कोई बुकिंग नहीं है।",pending:"लंबित",booking:"बुकिंग",
-dashWelcome:"आपके ग्राहक खाते में स्वागत है।"
-}
-};
-
-let lang=localStorage.getItem("websiteLanguage")||"en";
-let customer=JSON.parse(localStorage.getItem("demoCustomer")||"null");
-
-function t(key){return words[lang][key]||key}
-function set(id,value){document.getElementById(id).textContent=value}
-function applyLanguage(){
- document.documentElement.lang=lang;
- const ids={
- description:"desc",languageLabel:"label",nextBtn:"next",
- welcome:"welcome",loginText:"login",loginEmail:"email",
- loginPassword:"password",loginBtn:"loginBtn",registerLink:"register",
- forgotLink:"forgot",backBtn:"back",registerTitle:"registerTitle",
- registerSubtitle:"registerSubtitle",fullName:"name",mobile:"mobile",
- registerEmail:"email",regPassword:"createPassword",
- confirmPassword:"confirmPassword",createAccountBtn:"createAccount",
- alreadyAccount:"already",backLogin:"backLogin",
- dashTitle:"dashTitle",logoutBtn:"logout",dashWelcome:"dashWelcome",
- menuProfile:"profile",menuBook:"book",menuHistory:"history",menuStatus:"status",
- profileTitle:"profileTitle",bookingTitle:"bookingTitle",
- historyTitle:"historyTitle",statusTitle:"statusTitle",
- profileNameLabel:"nameLabel",profileMobileLabel:"mobileLabel",
- profileEmailLabel:"emailLabel",capacity:"capacity",bookingDate:"date",
- bookingTime:"time",bookingAddress:"address",submitBooking:"submit"
- };
- for(const id in ids){
-  const el=document.getElementById(id);
-  if(el){
-   if(el.tagName==="INPUT")el.placeholder=t(ids[id]);
-   else set(id,t(ids[id]));
-  }
- }
- set("overheadOption",t("overhead"));
- set("undergroundOption",t("underground"));
- if(customer)showProfile();
-}
-
-function changeLanguage(){
- lang=document.getElementById("language").value;
- localStorage.setItem("websiteLanguage",lang);
- applyLanguage();
-}
-
-function showPage(page){
- document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
- document.getElementById("home").style.display="none";
- if(page==="home")document.getElementById("home").style.display="flex";
- else document.getElementById(page).style.display="block";
- applyLanguage();
-}
-
-function registerDemo(e){
- e.preventDefault();
- const p=document.getElementById("regPassword").value;
- const cp=document.getElementById("confirmPassword").value;
- if(p!==cp){alert(t("passwordError"));return}
- customer={
-  name:document.getElementById("fullName").value,
-  mobile:document.getElementById("mobile").value,
-  email:document.getElementById("registerEmail").value,
-  password:p
- };
- localStorage.setItem("demoCustomer",JSON.stringify(customer));
- alert(t("registerMessage"));
- showDashboard();
-}
-
-function loginDemo(e){
- e.preventDefault();
- const email=document.getElementById("loginEmail").value;
- const password=document.getElementById("loginPassword").value;
- if(!customer||customer.email!==email||customer.password!==password){
-  alert("Demo account not found. Please register first.");
-  return;
- }
- showDashboard();
-}
-
-function forgotDemo(){alert(t("forgotMessage"))}
-
-function showDashboard(){
- showPage("dashboard");
- showProfile();
- openSection("profile");
-}
-
-function showProfile(){
- if(!customer)return;
- set("profileName",customer.name);
- set("profileMobile",customer.mobile);
- set("profileEmail",customer.email);
-}
-
-function openSection(name){
- ["profile","booking","history","status"].forEach(x=>{
-  document.getElementById(x+"Section").classList.add("hidden");
- });
- document.getElementById(name+"Section").classList.remove("hidden");
- if(name==="history"||name==="status")renderBookings(name);
-}
-
-function saveBooking(e){
- e.preventDefault();
- const bookings=JSON.parse(localStorage.getItem("demoBookings")||"[]");
- bookings.push({
-  service:document.getElementById("service").selectedOptions[0].text,
-  capacity:document.getElementById("capacity").value,
-  date:document.getElementById("bookingDate").value,
-  time:document.getElementById("bookingTime").value,
-  address:document.getElementById("bookingAddress").value,
-  email:customer.email,
-  status:t("pending")
- });
- localStorage.setItem("demoBookings",JSON.stringify(bookings));
- alert(t("saved"));
- e.target.reset();
- openSection("history");
-}
-
-function renderBookings(type){
- const bookings=JSON.parse(localStorage.getItem("demoBookings")||"[]")
- .filter(b=>customer&&b.email===customer.email);
- const target=document.getElementById(type==="history"?"bookingList":"statusList");
- target.innerHTML="";
- if(!bookings.length){target.textContent=t("noBookings");return}
- bookings.forEach((b,i)=>{
-  const div=document.createElement("div");
-  div.className="rowline";
-  const title=document.createElement("b");
-  title.textContent=t("booking")+" #"+(i+1);
-  const details=document.createElement("p");
-  details.textContent=b.service+" | "+b.capacity+" | "+b.date+" | "+b.time;
-  const status=document.createElement("p");
-  status.className="status";
-  status.textContent=b.status;
-  div.append(title,details,status);
-  target.appendChild(div);
- });
-}
-
-function logout(){
- showPage("home");
-}
-
-function togglePassword(id,button){
- const input=document.getElementById(id);
- input.type=input.type==="password"?"text":"password";
- button.textContent=input.type==="password"?"SHOW":"HIDE";
-}
-
-document.getElementById("language").value=lang;
-applyLanguage();
-</script>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#031326;color:#eefaff;min-height:100vh}main{max-width:860px;margin:auto;padding:18px}section{background:linear-gradient(145deg,#0b3855,#06243b);border:1px solid #4bdfff77;border-radius:22px;padding:22px;margin:15px 0;box-shadow:0 0 25px #00cfff22}h1,h2,h3{color:#75eaff}h1{font-size:clamp(27px,6vw,44px)}button,input,select,textarea{font:inherit;padding:12px;border-radius:10px;margin:5px 0}input:not([type=checkbox]),select,textarea{width:100%;background:#031a2d;color:white;border:1px solid #56cce0}button{background:linear-gradient(135deg,#fff0a8,#f5bf4c);color:#071a2b;border:0;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}label{display:block;margin-top:9px}small,.muted{color:#c2deed}.hide{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.card{padding:15px;border:1px solid #55dfff66;border-radius:14px;margin:10px 0;overflow-wrap:anywhere;background:#031a2d88}.hero{text-align:center;background:radial-gradient(circle at top,#08769b,#06243b 65%)}.gold{color:#f5c96b}#message{white-space:pre-wrap;color:#ffe39b}footer{text-align:center;color:#bdeeff;font-size:13px}.choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #55dfff66;border-radius:12px}.choice input{width:20px;height:20px}.actions{display:flex;gap:8px;flex-wrap:wrap}a{color:#7ceaff}button.secondary{background:#10445f;color:white;border:1px solid #55dfff88}
+</style></head><body><main>
+<section class="hero" id="home"><div style="font-size:48px">💧</div><p class="gold">Clean. Simple. Professional.</p><h1>ANIL JAMADHADE<br>WATER TANK CLEANING SERVICES</h1><p>PUNE • HADAPSAR • MANJARI</p><label id="langLabel" for="lang"></label><select id="lang"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select><button id="next"></button></section>
+<section id="auth" class="hide"><h2 id="authTitle"></h2><form id="authForm"><div id="regFields" class="hide"><input id="name"><input id="mobile" type="tel" pattern="[0-9]{10}" maxlength="10"></div><input id="email" type="email" required><input id="password" type="password" minlength="6" required><button id="authSubmit"></button></form><button id="switch" class="secondary"></button><button id="forgot" class="secondary"></button><button id="back" class="secondary"></button></section>
+<section id="dash" class="hide"><h2 id="dashTitle"></h2><p id="welcome"></p><div class="grid" id="menu"></div><button id="logout"></button></section><section id="content" class="hide"></section><p id="message" role="status"></p><footer>ANIL JAMADHADE WATER TANK CLEANING SERVICES<br><a href="tel:+917498442257">+91 7498442257</a></footer></main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,collection,query,where,getDocs,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const app=initializeApp({apiKey:'AIzaSyDhxl3WPYqFeIWWJ3k_gNhrViz_FmrHmzY',authDomain:'anil-tank-cleaning-portal.firebaseapp.com',projectId:'anil-tank-cleaning-portal',storageBucket:'anil-tank-cleaning-portal.firebasestorage.app',messagingSenderId:'61311432401',appId:'1:61311432401:web:020c9b0b3674063b8d77f0'});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id),ADMIN='lrsdm2mJktdk8M9est23ziB9LlG3';
+const keys='lang next login register forgot back name mobile email password dash admin profile book history all logout service tank capacity date time address submit Pending Accepted Rejected Completed accept reject complete save actual due empty busy saved reset choose over under water select price status error'.split(' ');
+const words={mr:'भाषा निवडा|पुढे चला|लॉगिन|नवीन अकाउंट|पासवर्ड विसरलात?|मागे|पूर्ण नाव|मोबाईल|ईमेल|पासवर्ड|ग्राहक डॅशबोर्ड|अ‍ॅडमिन डॅशबोर्ड|माझी माहिती|सेवा बुक करा|माझी बुकिंग|सर्व बुकिंग|लॉगआउट|सेवा|टाकीचा प्रकार|क्षमता (लिटर)|तारीख|वेळ|पूर्ण पत्ता|बुकिंग करा|प्रलंबित|स्वीकारले|नाकारले|पूर्ण|स्वीकारा|नाकारा|पूर्ण करा|सेव्ह करा|प्रत्यक्ष क्लिनिंग तारीख|पुढील क्लिनिंग तारीख|बुकिंग नाही|स्लॉट उपलब्ध नाही|सेव्ह झाले|रीसेट ईमेल पाठवला|वेळ निवडा|ओव्हरहेड टँक क्लिनिंग|अंडरग्राउंड टँक क्लिनिंग|वॉटर टँक क्लिनिंग|निवडा|अंदाजे किंमत|स्थिती|काहीतरी चुकले',hi:'भाषा चुनें|आगे बढ़ें|लॉगिन|नया अकाउंट|पासवर्ड भूल गए?|वापस|पूरा नाम|मोबाइल|ईमेल|पासवर्ड|ग्राहक डैशबोर्ड|एडमिन डैशबोर्ड|मेरी जानकारी|सेवा बुक करें|मेरी बुकिंग|सभी बुकिंग|लॉगआउट|सेवा|टैंक प्रकार|क्षमता (लीटर)|तारीख|समय|पूरा पता|बुकिंग करें|लंबित|स्वीकृत|अस्वीकृत|पूर्ण|स्वीकार|अस्वीकार|पूर्ण करें|सेव करें|सफाई की तारीख|अगली सफाई तारीख|कोई बुकिंग नहीं|स्लॉट उपलब्ध नहीं|सेव हो गया|रीसेट ईमेल भेजा|समय चुनें|ओवरहेड टैंक क्लीनिंग|अंडरग्राउंड टैंक क्लीनिंग|वॉटर टैंक क्लीनिंग|चुनें|अनुमानित कीमत|स्थिति|कुछ गलत हुआ',en:'Select language|Continue|Login|Create account|Forgot password?|Back|Full name|Mobile|Email|Password|Customer Dashboard|Admin Dashboard|My Profile|Book Service|My Bookings|All Bookings|Logout|Service|Tank type|Capacity (litres)|Date|Time|Full address|Book now|Pending|Accepted|Rejected|Completed|Accept|Reject|Complete|Save|Actual cleaning date|Next cleaning date|No bookings|Slot unavailable|Saved|Reset email sent|Select time|Overhead Tank Cleaning|Underground Tank Cleaning|Water Tank Cleaning|Select|Estimated price|Status|Something went wrong'};
+let lang=localStorage.getItem('lang')||'mr',mode='login',user=null,profile={},admin=false;
+const t=k=>(words[lang]||words.mr).split('|')[keys.indexOf(k)]||k;
+const services=[['over',350,1000],['under',800,5000],['water',350,1000]],slots=['09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00'];
+const msg=s=>$('message').textContent=s;
+function el(tag,txt){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n}
+function btn(label,fn){let b=el('button',label);b.type='button';b.onclick=fn;return b}
+function page(id){['home','auth','dash','content'].forEach(x=>$(x).classList.toggle('hide',x!==id));msg('')}
+function authUI(){let reg=mode==='register';$('authTitle').textContent=t(mode);$('authSubmit').textContent=t(mode);$('switch').textContent=t(reg?'login':'register');$('forgot').textContent=t('forgot');$('back').textContent=t('back');$('regFields').classList.toggle('hide',!reg);$('name').required=reg;$('mobile').required=reg;['name','mobile','email','password'].forEach(k=>$(k).placeholder=t(k==='name'?'name':k))}
+function translate(){document.documentElement.lang=lang;$('lang').value=lang;$('langLabel').textContent=t('lang');$('next').textContent=t('next');authUI();if(user)dashboard()}
+$('lang').onchange=()=>{lang=$('lang').value;localStorage.setItem('lang',lang);translate()};$('next').onclick=()=>{mode='login';authUI();page('auth')};$('back').onclick=()=>page('home');$('switch').onclick=()=>{mode=mode==='login'?'register':'login';authUI()};
+$('forgot').onclick=async()=>{try{if(!$('email').reportValidity())return;await sendPasswordResetEmail(auth,$('email').value.trim());msg(t('reset'))}catch(e){msg(e.message)}};
+$('authForm').onsubmit=async e=>{e.preventDefault();$('authSubmit').disabled=true;try{let email=$('email').value.trim(),pass=$('password').value;if(mode==='register'){let name=$('name').value.trim(),mobile=$('mobile').value;let c=await createUserWithEmailAndPassword(auth,email,pass);await setDoc(doc(db,'users',c.user.uid),{name,mobile,email});profile={name,mobile,email};dashboard()}else await signInWithEmailAndPassword(auth,email,pass);$('password').value=''}catch(e){msg(e.message)}finally{$('authSubmit').disabled=false}};
+onAuthStateChanged(auth,async u=>{user=u;admin=!!u&&u.uid===ADMIN;if(!u){profile={};page('home');return}try{let s=await getDoc(doc(db,'users',u.uid));profile=s.exists()?s.data():{email:u.email};dashboard()}catch(e){page('auth');msg(e.message)}});
+function dashboard(){if(!user)return;page('dash');$('dashTitle').textContent=t(admin?'admin':'dash');$('welcome').textContent=profile.name||user.email;$('logout').textContent=t('logout');$('menu').replaceChildren();(admin?['all','profile']:['profile','book','history']).forEach(k=>$('menu').append(btn(t(k),()=>open(k))))}
+$('logout').onclick=()=>signOut(auth);
+function content(title){page('content');let c=$('content');c.replaceChildren(el('h2',title),btn(t('back'),dashboard));return c}
+function field(f,key,type='text'){let l=el('label',t(key)),i=el('input');i.type=type;i.required=true;l.append(i);f.append(l);return i}
+function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function dateISO(){let p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());let v=k=>p.find(x=>x.type===k).value;return v('year')+'-'+v('month')+'-'+v('day')}
+function nextDate(s){let [y,m,d]=s.split('-').map(Number),n=new Date(Date.UTC(y,m-1+8,1)),last=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+1,0)).getUTCDate();return n.getUTCFullYear()+'-'+String(n.getUTCMonth()+1).padStart(2,'0')+'-'+String(Math.min(d,last)).padStart(2,'0')}
+function slotField(f){let l=el('label',t('time')),s=el('select');s.required=true;[['',t('choose')],...slots.map(x=>[x,x])].forEach(([v,txt])=>{let o=el('option',txt);o.value=v;s.append(o)});l.append(s);f.append(l);return s}
+function open(k){if(k==='book')return booking();if(k==='history'||k==='all')return list(k);if(k==='profile'){let c=content(t(k));['name','mobile','email'].forEach(x=>c.append(el('p',t(x)+': '+(profile[x]||''))))}}
+function booking(){let c=content(t('book')),f=el('form');c.append(f);f.append(el('h3',t('service')));let checks=[];services.forEach(([k,p,l])=>{let label=el('label');label.className='choice';let ch=el('input');ch.type='checkbox';label.append(ch,el('span',t(k)+' — ₹'+p+' / '+l+' L'));f.append(label);let cap=el('input');cap.type='number';cap.min='1';cap.max='1000000';cap.placeholder=t('capacity');cap.disabled=true;f.append(cap);ch.onchange=()=>{cap.disabled=!ch.checked;cap.required=ch.checked;total()};cap.oninput=total;checks.push({k,p,l,ch,cap})});let estimate=el('p');f.append(estimate);function total(){let sum=checks.filter(x=>x.ch.checked).reduce((a,x)=>a+Math.ceil(Number(x.cap.value||0)*x.p/x.l),0);estimate.textContent=t('price')+': ₹'+sum}
+let date=field(f,'date','date');date.min=dateISO();let time=slotField(f),address=field(f,'address');let b=el('button',t('submit'));f.append(b);
+f.onsubmit=async e=>{e.preventDefault();let selected=checks.filter(x=>x.ch.checked);if(!selected.length){msg(t('select'));return}if(date.value<dateISO()){msg(t('date'));return}b.disabled=true;try{let items=selected.map(x=>({service:x.k,capacity:Number(x.cap.value),price:Math.ceil(Number(x.cap.value)*x.p/x.l)}));let ref=doc(db,'bookings',date.value+'_'+time.value.replace(':',''));await runTransaction(db,async tx=>{let old=await tx.get(ref);if(old.exists())throw Error(t('busy'));tx.set(ref,{uid:user.uid,customerName:profile.name||user.email,mobile:profile.mobile||'',email:user.email,items,price:items.reduce((a,x)=>a+x.price,0),date:date.value,time:time.value,address:address.value.trim(),status:'Pending',createdAt:serverTimestamp()})});await list('history');msg(t('saved'))}catch(e){msg(e.message)}finally{b.disabled=false}}}
+async function list(k){let c=content(t(k));try{let q=admin?collection(db,'bookings'):query(collection(db,'bookings'),where('uid','==',user.uid));let snap=await getDocs(q);if(snap.empty)c.append(el('p',t('empty')));snap.docs.sort((a,b)=>(b.data().date+b.data().time).localeCompare(a.data().date+a.data().time)).forEach(d=>{let v=d.data(),box=el('div');box.className='card';box.append(el('h3',t('status')+': '+t(v.status)),el('p',v.customerName+' | '+v.mobile),el('p',v.email));(v.items||[]).forEach(i=>box.append(el('p',t(i.service)+' · '+i.capacity+' L · ₹'+i.price)));if(!v.items&&v.service)box.append(el('p',t(v.service)+' · '+v.capacity+' L'));box.append(el('p',v.date+' | '+v.time+' | ₹'+v.price),el('p',v.address));if(v.actualDate)box.append(el('p',t('actual')+': '+v.actualDate),el('p',t('due')+': '+v.nextDate));if(admin){let actions=el('div');actions.className='actions';box.append(actions);[['accept','Accepted'],['reject','Rejected']].forEach(([label,status])=>actions.append(btn(t(label),async()=>{try{await runTransaction(db,async tx=>{let old=await tx.get(d.ref);if(!old.exists())throw Error(t('error'));tx.update(d.ref,{status})});await list('all');msg(t('saved'))}catch(e){msg(e.message)}})));let f=el('form'),actual=field(f,'actual','date');actual.value=v.actualDate||dateISO();actual.max=dateISO();let b=el('button',t('complete'));f.append(b);box.append(f);f.onsubmit=async e=>{e.preventDefault();try{await runTransaction(db,async tx=>{let old=await tx.get(d.ref);if(!old.exists())throw Error(t('error'));tx.update(d.ref,{status:'Completed',actualDate:actual.value,nextDate:nextDate(actual.value)})});await list('all');msg(t('saved'))}catch(e){msg(e.message)}};let move=el('form'),date=field(move,'date','date'),time=slotField(move);date.value=v.date;date.min=dateISO();time.value=v.time;move.append(el('button',t('save')));box.append(move);move.onsubmit=async e=>{e.preventDefault();try{let dest=doc(db,'bookings',date.value+'_'+time.value.replace(':',''));if(dest.id===d.id)return;await runTransaction(db,async tx=>{let old=await tx.get(d.ref),target=await tx.get(dest);if(!old.exists()||target.exists())throw Error(t('busy'));tx.set(dest,{...old.data(),date:date.value,time:time.value});tx.delete(d.ref)});await list('all');msg(t('saved'))}catch(e){msg(e.message)}}}c.append(box)})}catch(e){msg(e.message)}}
+translate();
+</script></body></html>
