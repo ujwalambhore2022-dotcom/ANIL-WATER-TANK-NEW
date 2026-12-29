@@ -377,10 +377,18 @@ function nextDate(s){
  let [y,m,d]=s.split('-').map(Number),n=new Date(Date.UTC(y,m-1+8,1)),last=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+1,0)).getUTCDate();
  return n.getUTCFullYear()+'-'+String(n.getUTCMonth()+1).padStart(2,'0')+'-'+String(Math.min(d,last)).padStart(2,'0')
 }
-function slotField(f){
- let l=el('label',t('time')+' (24-hour)'),s=el('select');s.required=true;l.title='24-hour time format';
- [['',t('choose')],...slots.map(x=>[x,x])].forEach(([v,txt])=>{let o=el('option',txt);o.value=v;s.append(o)});
- l.append(s);f.append(l);return s
+ function slotField(f){
+ let l=el('label',t('time')+' (24-hour)');
+ let s=el('input');
+ s.type='time';
+ s.id=f.classList.contains('booking-fields')?'bookingTime':'rescheduleTime';
+ s.required=true;
+ s.step=60;
+ s.lang='en-GB';
+ l.title='24-hour time format';
+ l.append(s);
+ f.append(l);
+ return s
 }
 function open(k){
  if(k==='book')return booking();
