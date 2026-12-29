@@ -9,11 +9,7 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
- --blue:#04cfff;
- --gold:#f5c96b;
- --dark:#031326;
-}
+:root{--blue:#04cfff;--gold:#f5c96b;--dark:#031326}
 body{
  font-family:Arial,sans-serif;
  background:var(--dark);
@@ -36,20 +32,13 @@ body{
  center/cover no-repeat;
 }
 .hero:before{
- content:"";
- position:absolute;
- inset:0;
- background:
- radial-gradient(circle at 50% 40%,#00cfff42,transparent 50%),
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(circle at 50% 40%,#00cfff42,transparent 50%),
  linear-gradient(135deg,#00152b88,#002d5088);
- pointer-events:none;
 }
 .hero:after{
- content:"";
- position:absolute;
- width:450px;height:450px;
- border:1px solid #43dfff55;
- border-radius:50%;
+ content:"";position:absolute;width:450px;height:450px;
+ border:1px solid #43dfff55;border-radius:50%;
  box-shadow:0 0 70px #00bfff33;
  animation:orbit 12s linear infinite;
 }
@@ -58,176 +47,99 @@ body{
  to{transform:rotate(360deg) scale(1.35)}
 }
 .content{
- position:relative;
- z-index:2;
- width:100%;
- max-width:720px;
- padding:35px 20px;
- border:1px solid #83eaff55;
+ position:relative;z-index:2;width:100%;max-width:720px;
+ padding:35px 20px;border:1px solid #83eaff55;
  border-radius:30px;
  background:linear-gradient(145deg,#061e35bb,#062d48a8);
  backdrop-filter:blur(12px);
- box-shadow:0 0 45px #00cfff33,
- inset 0 0 30px #ffffff0c;
+ box-shadow:0 0 45px #00cfff33,inset 0 0 30px #ffffff0c;
 }
 .logo{
- font-size:62px;
- filter:drop-shadow(0 0 20px #00dfff);
+ font-size:55px;filter:drop-shadow(0 0 20px #00dfff);
  animation:float 3s ease-in-out infinite;
 }
-@keyframes float{
- 50%{transform:translateY(-13px)}
-}
+@keyframes float{50%{transform:translateY(-13px)}}
 .tag{
- color:var(--gold);
- letter-spacing:4px;
- font-size:12px;
- margin:18px 0;
- font-weight:bold;
+ color:var(--gold);letter-spacing:4px;font-size:12px;
+ margin:18px 0;font-weight:bold;
 }
 h1{
- font-size:clamp(30px,7vw,55px);
- font-weight:900;
- line-height:1.12;
- text-shadow:0 0 25px #00bfff99;
+ font-size:clamp(30px,7vw,55px);font-weight:900;
+ line-height:1.12;text-shadow:0 0 25px #00bfff99;
 }
-h1 span{
- display:block;
- color:#62e8ff;
- margin-top:8px;
-}
+h1 span{display:block;color:#62e8ff;margin-top:8px}
 .sub{
- color:#e0f5ff;
- font-size:16px;
- line-height:1.7;
+ color:#e0f5ff;font-size:16px;line-height:1.7;
  margin:20px 0 28px;
 }
-.language-title{
- color:#d9f7ff;
- margin-bottom:13px;
- font-weight:bold;
-}
+.language-title{color:#d9f7ff;margin-bottom:13px;font-weight:bold}
 .language-select{
- padding:14px 25px;
- color:white;
- background:#082d49;
- border:1px solid #62e8ff;
- border-radius:14px;
- font-size:16px;
- outline:none;
- box-shadow:0 0 20px #00cfff55;
- cursor:pointer;
+ padding:14px 25px;color:white;background:#082d49;
+ border:1px solid #62e8ff;border-radius:14px;
+ font-size:16px;outline:none;box-shadow:0 0 20px #00cfff55;
 }
 .next{
- position:relative;
- display:block;
- margin:32px auto 0;
- padding:18px 58px;
- border:1px solid #fff1ad;
- border-radius:17px;
- color:#071a2b;
- font-size:18px;
- font-weight:900;
- letter-spacing:2px;
- cursor:pointer;
+ position:relative;display:block;margin:22px auto 0;
+ padding:17px 45px;border:1px solid #fff1ad;
+ border-radius:17px;color:#071a2b;font-size:17px;
+ font-weight:900;letter-spacing:2px;cursor:pointer;
  background:linear-gradient(135deg,#fff0a8,#f5bf4c,#ffdf85);
- box-shadow:
- 0 8px 0 #a16b19,
- 0 0 20px #ffd76a99,
- 0 0 45px #00dfff66,
- inset 0 2px 8px #ffffff;
- transition:transform .25s,box-shadow .25s,filter .25s;
- overflow:hidden;
+ box-shadow:0 8px 0 #a16b19,0 0 20px #ffd76a99,
+ 0 0 45px #00dfff66,inset 0 2px 8px #ffffff;
+ transition:.25s;
 }
-.next:before{
- content:"";
- position:absolute;
- top:-50%;
- left:-100%;
- width:60%;
- height:200%;
- transform:rotate(25deg);
- background:#ffffff99;
- transition:left .55s;
-}
-.next:hover:before{left:150%}
-.next:hover{
- transform:translateY(-6px) scale(1.06);
- box-shadow:0 13px 0 #a16b19,
- 0 0 35px #ffd76a,
- 0 0 65px #00dfff;
- filter:brightness(1.12);
-}
-.next:active{
- transform:translateY(5px) scale(.97);
- background:linear-gradient(135deg,#43eaff,#008acb);
- color:white;
- box-shadow:0 2px 0 #03436b,0 0 35px #00dfff;
-}
+.next:hover{transform:translateY(-5px);filter:brightness(1.12)}
+.next:active{transform:translateY(4px);background:#04cfff}
 .location{
- margin-top:35px;
- color:#bdeeff;
- font-size:13px;
- letter-spacing:2px;
+ margin-top:35px;color:#bdeeff;font-size:13px;letter-spacing:2px;
 }
-footer{
- margin-top:20px;
- color:#b5d6e8;
- font-size:11px;
- letter-spacing:1px;
-}
+footer{margin-top:20px;color:#b5d6e8;font-size:11px}
 .panel{
- display:none;
- position:fixed;
- inset:0;
- z-index:5;
- align-items:center;
- justify-content:center;
- padding:20px;
- background:
- radial-gradient(circle at 50% 30%,#075b83,#031326 70%);
+ display:none;position:fixed;inset:0;z-index:5;
+ align-items:center;justify-content:center;padding:20px;
+ background:radial-gradient(circle at 50% 30%,#075b83,#031326 70%);
+ overflow-y:auto;
 }
 .loginbox{
- width:100%;
- max-width:400px;
- padding:32px 23px;
- text-align:center;
- border:1px solid #55dfff99;
- border-radius:26px;
- background:#082b46ee;
+ width:100%;max-width:410px;padding:28px 23px;
+ text-align:center;border:1px solid #55dfff99;
+ border-radius:26px;background:#082b46ee;
  box-shadow:0 0 45px #00cfff55;
+ margin:auto;
 }
-.loginbox h2{
- margin:15px 0;
- color:#6be7ff;
+.loginbox h2{margin:12px 0;color:#6be7ff}
+.loginbox p{color:#d2efff;margin-bottom:15px}
+.field{
+ width:100%;padding:15px;margin:9px 0;
+ border-radius:12px;border:1px solid #4bdfff;
+ background:#031a2d;color:white;font-size:16px;
+ outline:none;
 }
-.loginbox p{
- color:#d2efff;
- margin-bottom:17px;
+.password-wrap{position:relative;width:100%}
+.password-wrap .field{padding-right:65px}
+.eye{
+ position:absolute;right:10px;top:50%;
+ transform:translateY(-50%);
+ background:#064466;color:#7ceaff;
+ border:1px solid #43dfff;border-radius:8px;
+ padding:8px 10px;cursor:pointer;font-size:13px;
 }
-.loginbox input{
- width:100%;
- padding:15px;
- margin:9px 0;
- border-radius:12px;
- border:1px solid #4bdfff;
- background:#031a2d;
- color:white;
- font-size:16px;
+.link{
+ display:block;background:none;border:0;
+ color:#75e7ff;font-size:15px;cursor:pointer;
+ margin:17px auto;
 }
 .back{
- margin-top:22px;
- background:none;
- border:0;
- color:#75e7ff;
- font-size:15px;
- cursor:pointer;
+ margin-top:15px;background:none;border:0;
+ color:#75e7ff;font-size:15px;cursor:pointer;
 }
+.small-note{font-size:12px;color:#b9dbea!important;margin-top:12px}
 @media(max-width:480px){
  .content{padding:30px 15px}
  .tag{letter-spacing:2px}
- .next{padding:17px 48px}
+ .next{padding:16px 40px}
  .sub{font-size:14px}
+ .loginbox{padding:25px 17px}
 }
 </style>
 </head>
@@ -236,73 +148,86 @@ footer{
 
 <section class="hero" id="home">
  <div class="content">
-
   <div class="logo">💧</div>
-
   <div class="tag">CLEAN • SAFE • PROFESSIONAL</div>
-
-  <h1>
-   ANIL JAMADHADE
+  <h1>ANIL JAMADHADE
    <span>WATER TANK CLEANING</span>
   </h1>
-
   <p class="sub" id="description">
    Professional Water Tank Cleaning Services.
    Clean Water. Healthy Life.
   </p>
-
-  <p class="language-title" id="languageLabel">
-   SELECT YOUR LANGUAGE
-  </p>
-
-  <select class="language-select" id="language"
-   onchange="changeLanguage()">
+  <p class="language-title" id="languageLabel">SELECT YOUR LANGUAGE</p>
+  <select class="language-select" id="language" onchange="changeLanguage()">
    <option value="en">English</option>
    <option value="mr">मराठी</option>
    <option value="hi">हिंदी</option>
   </select>
-
-  <button class="next" id="nextBtn" onclick="goNext()">
-   NEXT&nbsp; ➜
-  </button>
-
-  <div class="location">
-   PUNE • HADAPSAR • MANJARI
-  </div>
-
-  <footer>
-   ANIL JAMADHADE WATER TANK CLEANING SERVICES
-  </footer>
-
+  <button class="next" id="nextBtn" onclick="showPage('login')">NEXT ➜</button>
+  <div class="location">PUNE • HADAPSAR • MANJARI</div>
+  <footer>ANIL JAMADHADE WATER TANK CLEANING SERVICES</footer>
  </div>
 </section>
 
+<!-- CUSTOMER LOGIN -->
 <section class="panel" id="login">
  <div class="loginbox">
-
   <div class="logo">💧</div>
-
   <h2 id="welcome">Welcome!</h2>
   <p id="loginText">Customer Login</p>
 
-  <input type="email" placeholder="Email Address">
-  <input type="password" placeholder="Password">
+  <form onsubmit="loginDemo(event)">
+   <input class="field" type="email" placeholder="Email Address" required>
+   <div class="password-wrap">
+    <input class="field" id="loginPassword" type="password"
+     placeholder="Password" required>
+    <button class="eye" type="button" onclick="togglePassword('loginPassword',this)">SHOW</button>
+   </div>
+   <button class="next" type="submit" id="loginBtn">LOGIN</button>
+  </form>
 
-  <button class="next" id="loginBtn"
-   onclick="alert('Firebase Login will be connected in the next step.')">
-   LOGIN
-  </button>
-
-  <p style="margin-top:22px" id="register">
+  <button class="link" onclick="showPage('register')" id="registerLink">
    Create New Account
-  </p>
-
-  <p id="forgot">Forgot Password?</p>
-
-  <button class="back" onclick="goBack()" id="backBtn">
+  </button>
+  <button class="link" onclick="forgotDemo()" id="forgotLink">
+   Forgot Password?
+  </button>
+  <button class="back" onclick="showPage('home')" id="backBtn">
    ← Back to Home
   </button>
+ </div>
+</section>
 
+<!-- CUSTOMER REGISTRATION -->
+<section class="panel" id="register">
+ <div class="loginbox">
+  <div class="logo">💧</div>
+  <h2>Create Account</h2>
+  <p>Customer Registration</p>
+
+  <form onsubmit="registerDemo(event)">
+   <input class="field" type="text" placeholder="Full Name" required>
+   <input class="field" type="tel" placeholder="Mobile Number"
+    pattern="[0-9]{10}" maxlength="10" required>
+   <input class="field" type="email" placeholder="Email Address" required>
+
+   <div class="password-wrap">
+    <input class="field" id="regPassword" type="password"
+     placeholder="Create Password" minlength="6" required>
+    <button class="eye" type="button" onclick="togglePassword('regPassword',this)">SHOW</button>
+   </div>
+
+   <div class="password-wrap">
+    <input class="field" id="confirmPassword" type="password"
+     placeholder="Confirm Password" minlength="6" required>
+    <button class="eye" type="button" onclick="togglePassword('confirmPassword',this)">SHOW</button>
+   </div>
+
+   <button class="next" type="submit">CREATE ACCOUNT</button>
+  </form>
+
+  <p class="small-note">Already have an account?</p>
+  <button class="link" onclick="showPage('login')">← Back to Login</button>
  </div>
 </section>
 
@@ -310,35 +235,23 @@ footer{
 const words={
  en:{
   desc:"Professional Water Tank Cleaning Services. Clean Water. Healthy Life.",
-  label:"SELECT YOUR LANGUAGE",
-  next:"NEXT ➜",
-  welcome:"Welcome!",
-  login:"Customer Login",
-  button:"LOGIN",
-  register:"Create New Account",
-  forgot:"Forgot Password?",
+  label:"SELECT YOUR LANGUAGE",next:"NEXT ➜",
+  welcome:"Welcome!",login:"Customer Login",button:"LOGIN",
+  register:"Create New Account",forgot:"Forgot Password?",
   back:"← Back to Home"
  },
  mr:{
   desc:"व्यावसायिक वॉटर टँक क्लिनिंग सेवा. स्वच्छ पाणी, निरोगी जीवन.",
-  label:"तुमची भाषा निवडा",
-  next:"पुढे चला ➜",
-  welcome:"स्वागत आहे!",
-  login:"कस्टमर लॉगिन",
-  button:"लॉगिन",
-  register:"नवीन अकाउंट तयार करा",
-  forgot:"पासवर्ड विसरलात?",
+  label:"तुमची भाषा निवडा",next:"पुढे चला ➜",
+  welcome:"स्वागत आहे!",login:"कस्टमर लॉगिन",button:"लॉगिन",
+  register:"नवीन अकाउंट तयार करा",forgot:"पासवर्ड विसरलात?",
   back:"← होम पेजवर जा"
  },
  hi:{
   desc:"प्रोफेशनल वाटर टैंक क्लीनिंग सेवा. स्वच्छ पानी, स्वस्थ जीवन.",
-  label:"अपनी भाषा चुनें",
-  next:"आगे बढ़ें ➜",
-  welcome:"स्वागत है!",
-  login:"कस्टमर लॉगिन",
-  button:"लॉगिन",
-  register:"नया अकाउंट बनाएं",
-  forgot:"पासवर्ड भूल गए?",
+  label:"अपनी भाषा चुनें",next:"आगे बढ़ें ➜",
+  welcome:"स्वागत है!",login:"कस्टमर लॉगिन",button:"लॉगिन",
+  register:"नया अकाउंट बनाएं",forgot:"पासवर्ड भूल गए?",
   back:"← होम पेज पर जाएं"
  }
 };
@@ -346,35 +259,60 @@ const words={
 function changeLanguage(){
  const selected=document.getElementById("language").value;
  const w=words[selected];
-
  document.getElementById("description").innerText=w.desc;
  document.getElementById("languageLabel").innerText=w.label;
  document.getElementById("nextBtn").innerText=w.next;
  document.getElementById("welcome").innerText=w.welcome;
  document.getElementById("loginText").innerText=w.login;
  document.getElementById("loginBtn").innerText=w.button;
- document.getElementById("register").innerText=w.register;
- document.getElementById("forgot").innerText=w.forgot;
+ document.getElementById("registerLink").innerText=w.register;
+ document.getElementById("forgotLink").innerText=w.forgot;
  document.getElementById("backBtn").innerText=w.back;
-
  localStorage.setItem("websiteLanguage",selected);
 }
 
-function goNext(){
- const home=document.getElementById("home");
- const login=document.getElementById("login");
-
- home.style.display="none";
- login.style.display="flex";
+function showPage(page){
+ document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
+ document.getElementById("home").style.display="none";
+ if(page==="home"){
+  document.getElementById("home").style.display="flex";
+ }else{
+  document.getElementById(page).style.display="flex";
+ }
 }
 
-function goBack(){
- document.getElementById("login").style.display="none";
- document.getElementById("home").style.display="flex";
+function togglePassword(id,button){
+ const input=document.getElementById(id);
+ if(input.type==="password"){
+  input.type="text";
+  button.innerText="HIDE";
+ }else{
+  input.type="password";
+  button.innerText="SHOW";
+ }
+}
+
+function registerDemo(event){
+ event.preventDefault();
+ const password=document.getElementById("regPassword").value;
+ const confirm=document.getElementById("confirmPassword").value;
+ if(password!==confirm){
+  alert("Password आणि Confirm Password जुळत नाहीत.");
+  return;
+ }
+ alert("Registration Form तयार आहे. प्रत्यक्ष Account तयार करण्यासाठी Firebase जोडणे बाकी आहे.");
+}
+
+function loginDemo(event){
+ event.preventDefault();
+ alert("Firebase Login जोडणे बाकी आहे. पुढील स्टेपमध्ये जोडू.");
+}
+
+function forgotDemo(){
+ alert("Password Reset साठी Firebase जोडणे बाकी आहे.");
 }
 
 const saved=localStorage.getItem("websiteLanguage");
-
 if(saved && words[saved]){
  document.getElementById("language").value=saved;
  changeLanguage();
