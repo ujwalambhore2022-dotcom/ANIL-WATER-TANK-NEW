@@ -1,19 +1,135 @@
 <!DOCTYPE html>
-<html lang="mr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANIL JAMADHADE | Water Tank Cleaning</title>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#031326">
+<title>ANIL JAMADHADE | Water Tank Cleaning</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#031326;color:#eefaff;min-height:100vh}main{max-width:860px;margin:auto;padding:18px}section{background:linear-gradient(145deg,#0b3855,#06243b);border:1px solid #4bdfff77;border-radius:22px;padding:22px;margin:15px 0;box-shadow:0 0 25px #00cfff22}h1,h2,h3{color:#75eaff}h1{font-size:clamp(27px,6vw,44px)}button,input,select,textarea{font:inherit;padding:12px;border-radius:10px;margin:5px 0}input:not([type=checkbox]),select,textarea{width:100%;background:#031a2d;color:white;border:1px solid #56cce0}button{background:linear-gradient(135deg,#fff0a8,#f5bf4c);color:#071a2b;border:0;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}label{display:block;margin-top:9px}small,.muted{color:#c2deed}.hide{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.card{padding:15px;border:1px solid #55dfff66;border-radius:14px;margin:10px 0;overflow-wrap:anywhere;background:#031a2d88}.hero{text-align:center;background:radial-gradient(circle at top,#08769b,#06243b 65%)}.gold{color:#f5c96b}#message{white-space:pre-wrap;color:#ffe39b}footer{text-align:center;color:#bdeeff;font-size:13px}.choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #55dfff66;border-radius:12px}.choice input{width:20px;height:20px}.actions{display:flex;gap:8px;flex-wrap:wrap}a{color:#7ceaff}button.secondary{background:#10445f;color:white;border:1px solid #55dfff88}
-</style></head><body><main>
-<section class="hero" id="home"><div style="font-size:48px">💧</div><p class="gold">Clean. Simple. Professional.</p><h1>ANIL JAMADHADE<br>WATER TANK CLEANING SERVICES</h1><p>PUNE • HADAPSAR • MANJARI</p><label id="langLabel" for="lang"></label><select id="lang"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select><button id="next"></button></section>
-<section id="auth" class="hide"><h2 id="authTitle"></h2><form id="authForm"><div id="regFields" class="hide"><input id="name"><input id="mobile" type="tel" pattern="[0-9]{10}" maxlength="10"></div><input id="email" type="email" required><input id="password" type="password" minlength="6" required><button id="authSubmit"></button></form><button id="switch" class="secondary"></button><button id="forgot" class="secondary"></button><button id="back" class="secondary"></button></section>
-<section id="dash" class="hide"><h2 id="dashTitle"></h2><p id="welcome"></p><div class="grid" id="menu"></div><button id="logout"></button></section><section id="content" class="hide"></section><p id="message" role="status"></p><footer>ANIL JAMADHADE WATER TANK CLEANING SERVICES<br><a href="tel:+917498442257">+91 7498442257</a></footer></main>
+/* Original dark-blue background is preserved. Only the visual styling is enhanced. */
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#031326;color:#eefaff;min-height:100vh}
+main{max-width:860px;margin:auto;padding:18px}
+section{
+ background:linear-gradient(145deg,#0b3855,#06243b);
+ border:1px solid #4bdfff99;border-radius:24px;padding:24px;margin:18px 0;
+ box-shadow:0 12px 28px #0008,inset 0 1px 2px #ffffff22,0 0 22px #00cfff22;
+}
+h1,h2,h3{color:#75eaff;text-shadow:0 0 15px #32dfff55}
+h1{font-size:clamp(27px,6vw,44px)}
+button,input,select,textarea{font:inherit;padding:13px;border-radius:12px;margin:6px 0}
+input:not([type=checkbox]),select,textarea{
+ width:100%;background:#031a2d;color:white;border:1px solid #56cce0;
+ box-shadow:inset 0 3px 8px #0008;
+}
+input:focus,select:focus,textarea:focus{
+ outline:none;border-color:#ffe28a;box-shadow:0 0 14px #ffd76a66;
+}
+button{
+ background:linear-gradient(145deg,#fff5bd 0%,#ffd45c 45%,#d99722 100%);
+ color:#071a2b;border:1px solid #fff1ae;border-radius:13px;font-weight:bold;cursor:pointer;
+ box-shadow:0 6px 0 #986516,0 9px 18px #0007,inset 0 2px 3px #ffffffaa;
+ transition:transform .15s,box-shadow .15s,filter .15s;
+}
+button:hover{filter:brightness(1.12);box-shadow:0 7px 0 #986516,0 0 22px #ffd76a88}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 #986516,0 3px 8px #0008}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{
+ background:linear-gradient(145deg,#176080,#07334d);color:#e8faff;border:1px solid #55dfff;
+ box-shadow:0 5px 0 #021a2a,0 8px 16px #0006,inset 0 1px 3px #ffffff33;
+}
+button.secondary:active{transform:translateY(4px);box-shadow:0 1px 0 #021a2a}
+label{display:block;margin-top:10px}
+small,.muted{color:#c2deed}
+.hide{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}
+.card{
+ padding:18px;border:1px solid #55dfff99;border-radius:18px;margin:13px 0;
+ overflow-wrap:anywhere;background:linear-gradient(145deg,#104765,#031a2d);
+ box-shadow:0 8px 20px #0007,inset 0 1px 2px #ffffff22;
+}
+.hero{
+ text-align:center;background:radial-gradient(circle at top,#08769b,#06243b 65%);
+ border-color:#62e8ff;box-shadow:0 0 30px #00cfff33,inset 0 1px 4px #ffffff22;
+}
+.gold{color:#f5c96b;text-shadow:0 0 12px #ffd76a66}
+#message{white-space:pre-wrap;color:#ffe39b;font-weight:bold}
+footer{text-align:center;color:#bdeeff;font-size:13px;line-height:1.8}
+.choice{
+ display:flex;align-items:center;gap:10px;padding:14px;border:1px solid #55dfff88;
+ border-radius:14px;margin:9px 0;background:linear-gradient(145deg,#104765,#06243b);
+ box-shadow:0 5px 12px #0005,inset 0 1px 2px #ffffff22;
+}
+.choice input{width:20px;height:20px;accent-color:#ffd45c}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+a{color:#7ceaff;text-shadow:0 0 8px #00cfff55}
+@media(max-width:480px){
+ main{padding:12px}
+ section{padding:19px;border-radius:19px}
+ .grid{gap:9px}
+ button{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" id="home">
+ <div style="font-size:48px">💧</div>
+ <p class="gold">Clean. Simple. Professional.</p>
+ <h1>ANIL JAMADHADE<br>WATER TANK CLEANING SERVICES</h1>
+ <p>PUNE • HADAPSAR • MANJARI</p>
+ <label id="langLabel" for="lang"></label>
+ <select id="lang">
+  <option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option>
+ </select>
+ <button id="next"></button>
+</section>
+<section id="auth" class="hide">
+ <h2 id="authTitle"></h2>
+ <form id="authForm">
+  <div id="regFields" class="hide"><input id="name"><input id="mobile" type="tel" pattern="[0-9]{10}" maxlength="10"></div>
+  <input id="email" type="email" required>
+  <input id="password" type="password" minlength="6" required>
+  <button id="authSubmit"></button>
+ </form>
+ <button id="switch" class="secondary"></button>
+ <button id="forgot" class="secondary"></button>
+ <button id="back" class="secondary"></button>
+</section>
+<section id="dash" class="hide">
+ <h2 id="dashTitle"></h2><p id="welcome"></p>
+ <div class="grid" id="menu"></div>
+ <button id="logout"></button>
+</section>
+<section id="content" class="hide"></section>
+<p id="message" role="status"></p>
+<footer>ANIL JAMADHADE WATER TANK CLEANING SERVICES<br><a href="tel:+917498442257">+91 7498442257</a></footer>
+</main>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,collection,query,where,getDocs,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-const app=initializeApp({apiKey:'AIzaSyDhxl3WPYqFeIWWJ3k_gNhrViz_FmrHmzY',authDomain:'anil-tank-cleaning-portal.firebaseapp.com',projectId:'anil-tank-cleaning-portal',storageBucket:'anil-tank-cleaning-portal.firebasestorage.app',messagingSenderId:'61311432401',appId:'1:61311432401:web:020c9b0b3674063b8d77f0'});
+
+const app=initializeApp({
+ apiKey:'AIzaSyDhxl3WPYqFeIWWJ3k_gNhrViz_FmrHmzY',
+ authDomain:'anil-tank-cleaning-portal.firebaseapp.com',
+ projectId:'anil-tank-cleaning-portal',
+ storageBucket:'anil-tank-cleaning-portal.firebasestorage.app',
+ messagingSenderId:'61311432401',
+ appId:'1:61311432401:web:020c9b0b3674063b8d77f0'
+});
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id),ADMIN='lrsdm2mJktdk8M9est23ziB9LlG3';
+
 const keys='lang next login register forgot back name mobile email password dash admin profile book history all logout service tank capacity date time address submit Pending Accepted Rejected Completed accept reject complete save actual due empty busy saved reset choose over under water select price status error'.split(' ');
-const words={mr:'भाषा निवडा|पुढे चला|लॉगिन|नवीन अकाउंट|पासवर्ड विसरलात?|मागे|पूर्ण नाव|मोबाईल|ईमेल|पासवर्ड|ग्राहक डॅशबोर्ड|अ‍ॅडमिन डॅशबोर्ड|माझी माहिती|सेवा बुक करा|माझी बुकिंग|सर्व बुकिंग|लॉगआउट|सेवा|टाकीचा प्रकार|क्षमता (लिटर)|तारीख|वेळ|पूर्ण पत्ता|बुकिंग करा|प्रलंबित|स्वीकारले|नाकारले|पूर्ण|स्वीकारा|नाकारा|पूर्ण करा|सेव्ह करा|प्रत्यक्ष क्लिनिंग तारीख|पुढील क्लिनिंग तारीख|बुकिंग नाही|स्लॉट उपलब्ध नाही|सेव्ह झाले|रीसेट ईमेल पाठवला|वेळ निवडा|ओव्हरहेड टँक क्लिनिंग|अंडरग्राउंड टँक क्लिनिंग|वॉटर टँक क्लिनिंग|निवडा|अंदाजे किंमत|स्थिती|काहीतरी चुकले',hi:'भाषा चुनें|आगे बढ़ें|लॉगिन|नया अकाउंट|पासवर्ड भूल गए?|वापस|पूरा नाम|मोबाइल|ईमेल|पासवर्ड|ग्राहक डैशबोर्ड|एडमिन डैशबोर्ड|मेरी जानकारी|सेवा बुक करें|मेरी बुकिंग|सभी बुकिंग|लॉगआउट|सेवा|टैंक प्रकार|क्षमता (लीटर)|तारीख|समय|पूरा पता|बुकिंग करें|लंबित|स्वीकृत|अस्वीकृत|पूर्ण|स्वीकार|अस्वीकार|पूर्ण करें|सेव करें|सफाई की तारीख|अगली सफाई तारीख|कोई बुकिंग नहीं|स्लॉट उपलब्ध नहीं|सेव हो गया|रीसेट ईमेल भेजा|समय चुनें|ओवरहेड टैंक क्लीनिंग|अंडरग्राउंड टैंक क्लीनिंग|वॉटर टैंक क्लीनिंग|चुनें|अनुमानित कीमत|स्थिति|कुछ गलत हुआ',en:'Select language|Continue|Login|Create account|Forgot password?|Back|Full name|Mobile|Email|Password|Customer Dashboard|Admin Dashboard|My Profile|Book Service|My Bookings|All Bookings|Logout|Service|Tank type|Capacity (litres)|Date|Time|Full address|Book now|Pending|Accepted|Rejected|Completed|Accept|Reject|Complete|Save|Actual cleaning date|Next cleaning date|No bookings|Slot unavailable|Saved|Reset email sent|Select time|Overhead Tank Cleaning|Underground Tank Cleaning|Water Tank Cleaning|Select|Estimated price|Status|Something went wrong'};
+const words={
+mr:'भाषा निवडा|पुढे चला|लॉगिन|नवीन अकाउंट|पासवर्ड विसरलात?|मागे|पूर्ण नाव|मोबाईल|ईमेल|पासवर्ड|ग्राहक डॅशबोर्ड|अ‍ॅडमिन डॅशबोर्ड|माझी माहिती|सेवा बुक करा|माझी बुकिंग|सर्व बुकिंग|लॉगआउट|सेवा|टाकीचा प्रकार|क्षमता (लिटर)|तारीख|वेळ|पूर्ण पत्ता|बुकिंग करा|प्रलंबित|स्वीकारले|नाकारले|पूर्ण|स्वीकारा|नाकारा|पूर्ण करा|सेव्ह करा|प्रत्यक्ष क्लिनिंग तारीख|पुढील क्लिनिंग तारीख|बुकिंग नाही|स्लॉट उपलब्ध नाही|सेव्ह झाले|रीसेट ईमेल पाठवला|वेळ निवडा|ओव्हरहेड टँक क्लिनिंग|अंडरग्राउंड टँक क्लिनिंग|वॉटर टँक क्लिनिंग|निवडा|अंदाजे किंमत|स्थिती|काहीतरी चुकले',
+hi:'भाषा चुनें|आगे बढ़ें|लॉगिन|नया अकाउंट|पासवर्ड भूल गए?|वापस|पूरा नाम|मोबाइल|ईमेल|पासवर्ड|ग्राहक डैशबोर्ड|एडमिन डैशबोर्ड|मेरी जानकारी|सेवा बुक करें|मेरी बुकिंग|सभी बुकिंग|लॉगआउट|सेवा|टैंक प्रकार|क्षमता (लीटर)|तारीख|समय|पूरा पता|बुकिंग करें|लंबित|स्वीकृत|अस्वीकृत|पूर्ण|स्वीकार|अस्वीकार|पूर्ण करें|सेव करें|सफाई की तारीख|अगली सफाई तारीख|कोई बुकिंग नहीं|स्लॉट उपलब्ध नहीं|सेव हो गया|रीसेट ईमेल भेजा|समय चुनें|ओवरहेड टैंक क्लीनिंग|अंडरग्राउंड टैंक क्लीनिंग|वॉटर टैंक क्लीनिंग|चुनें|अनुमानित कीमत|स्थिति|कुछ गलत हुआ',
+en:'Select language|Continue|Login|Create account|Forgot password?|Back|Full name|Mobile|Email|Password|Customer Dashboard|Admin Dashboard|My Profile|Book Service|My Bookings|All Bookings|Logout|Service|Tank type|Capacity (litres)|Date|Time|Full address|Book now|Pending|Accepted|Rejected|Completed|Accept|Reject|Complete|Save|Actual cleaning date|Next cleaning date|No bookings|Slot unavailable|Saved|Reset email sent|Select time|Overhead Tank Cleaning|Underground Tank Cleaning|Water Tank Cleaning|Select|Estimated price|Status|Something went wrong'
+};
+
 let lang=localStorage.getItem('lang')||'mr',mode='login',user=null,profile={},admin=false;
 const t=k=>(words[lang]||words.mr).split('|')[keys.indexOf(k)]||k;
 const services=[['over',350,1000],['under',800,5000],['water',350,1000]],slots=['09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00'];
@@ -21,24 +137,153 @@ const msg=s=>$('message').textContent=s;
 function el(tag,txt){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n}
 function btn(label,fn){let b=el('button',label);b.type='button';b.onclick=fn;return b}
 function page(id){['home','auth','dash','content'].forEach(x=>$(x).classList.toggle('hide',x!==id));msg('')}
-function authUI(){let reg=mode==='register';$('authTitle').textContent=t(mode);$('authSubmit').textContent=t(mode);$('switch').textContent=t(reg?'login':'register');$('forgot').textContent=t('forgot');$('back').textContent=t('back');$('regFields').classList.toggle('hide',!reg);$('name').required=reg;$('mobile').required=reg;['name','mobile','email','password'].forEach(k=>$(k).placeholder=t(k==='name'?'name':k))}
+function authUI(){
+ let reg=mode==='register';$('authTitle').textContent=t(mode);$('authSubmit').textContent=t(mode);
+ $('switch').textContent=t(reg?'login':'register');$('forgot').textContent=t('forgot');$('back').textContent=t('back');
+ $('regFields').classList.toggle('hide',!reg);$('name').required=reg;$('mobile').required=reg;
+ ['name','mobile','email','password'].forEach(k=>$(k).placeholder=t(k==='name'?'name':k))
+}
 function translate(){document.documentElement.lang=lang;$('lang').value=lang;$('langLabel').textContent=t('lang');$('next').textContent=t('next');authUI();if(user)dashboard()}
-$('lang').onchange=()=>{lang=$('lang').value;localStorage.setItem('lang',lang);translate()};$('next').onclick=()=>{mode='login';authUI();page('auth')};$('back').onclick=()=>page('home');$('switch').onclick=()=>{mode=mode==='login'?'register':'login';authUI()};
-$('forgot').onclick=async()=>{try{if(!$('email').reportValidity())return;await sendPasswordResetEmail(auth,$('email').value.trim());msg(t('reset'))}catch(e){msg(e.message)}};
-$('authForm').onsubmit=async e=>{e.preventDefault();$('authSubmit').disabled=true;try{let email=$('email').value.trim(),pass=$('password').value;if(mode==='register'){let name=$('name').value.trim(),mobile=$('mobile').value;let c=await createUserWithEmailAndPassword(auth,email,pass);await setDoc(doc(db,'users',c.user.uid),{name,mobile,email});profile={name,mobile,email};dashboard()}else await signInWithEmailAndPassword(auth,email,pass);$('password').value=''}catch(e){msg(e.message)}finally{$('authSubmit').disabled=false}};
-onAuthStateChanged(auth,async u=>{user=u;admin=!!u&&u.uid===ADMIN;if(!u){profile={};page('home');return}try{let s=await getDoc(doc(db,'users',u.uid));profile=s.exists()?s.data():{email:u.email};dashboard()}catch(e){page('auth');msg(e.message)}});
-function dashboard(){if(!user)return;page('dash');$('dashTitle').textContent=t(admin?'admin':'dash');$('welcome').textContent=profile.name||user.email;$('logout').textContent=t('logout');$('menu').replaceChildren();(admin?['all','profile']:['profile','book','history']).forEach(k=>$('menu').append(btn(t(k),()=>open(k))))}
+$('lang').onchange=()=>{lang=$('lang').value;localStorage.setItem('lang',lang);translate()};
+$('next').onclick=()=>{mode='login';authUI();page('auth')};
+$('back').onclick=()=>page('home');
+$('switch').onclick=()=>{mode=mode==='login'?'register':'login';authUI()};
+$('forgot').onclick=async()=>{
+ try{if(!$('email').reportValidity())return;await sendPasswordResetEmail(auth,$('email').value.trim());msg(t('reset'))}
+ catch(e){msg(e.message)}
+};
+$('authForm').onsubmit=async e=>{
+ e.preventDefault();$('authSubmit').disabled=true;
+ try{
+  let email=$('email').value.trim(),pass=$('password').value;
+  if(mode==='register'){
+   let name=$('name').value.trim(),mobile=$('mobile').value;
+   let c=await createUserWithEmailAndPassword(auth,email,pass);
+   await setDoc(doc(db,'users',c.user.uid),{name,mobile,email});
+   profile={name,mobile,email};dashboard()
+  }else await signInWithEmailAndPassword(auth,email,pass);
+  $('password').value=''
+ }catch(e){msg(e.message)}finally{$('authSubmit').disabled=false}
+};
+onAuthStateChanged(auth,async u=>{
+ user=u;admin=!!u&&u.uid===ADMIN;
+ if(!u){profile={};page('home');return}
+ try{let s=await getDoc(doc(db,'users',u.uid));profile=s.exists()?s.data():{email:u.email};dashboard()}
+ catch(e){page('auth');msg(e.message)}
+});
+function dashboard(){
+ if(!user)return;page('dash');$('dashTitle').textContent=t(admin?'admin':'dash');
+ $('welcome').textContent=profile.name||user.email;$('logout').textContent=t('logout');
+ $('menu').replaceChildren();
+ (admin?['all','profile']:['profile','book','history']).forEach(k=>$('menu').append(btn(t(k),()=>open(k))))
+}
 $('logout').onclick=()=>signOut(auth);
 function content(title){page('content');let c=$('content');c.replaceChildren(el('h2',title),btn(t('back'),dashboard));return c}
-function field(f,key,type='text'){let l=el('label',t(key)),i=el('input');i.type=type;i.required=true;l.append(i);f.append(l);return i}
-function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
-function dateISO(){let p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());let v=k=>p.find(x=>x.type===k).value;return v('year')+'-'+v('month')+'-'+v('day')}
-function nextDate(s){let [y,m,d]=s.split('-').map(Number),n=new Date(Date.UTC(y,m-1+8,1)),last=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+1,0)).getUTCDate();return n.getUTCFullYear()+'-'+String(n.getUTCMonth()+1).padStart(2,'0')+'-'+String(Math.min(d,last)).padStart(2,'0')}
-function slotField(f){let l=el('label',t('time')),s=el('select');s.required=true;[['',t('choose')],...slots.map(x=>[x,x])].forEach(([v,txt])=>{let o=el('option',txt);o.value=v;s.append(o)});l.append(s);f.append(l);return s}
-function open(k){if(k==='book')return booking();if(k==='history'||k==='all')return list(k);if(k==='profile'){let c=content(t(k));['name','mobile','email'].forEach(x=>c.append(el('p',t(x)+': '+(profile[x]||''))))}}
-function booking(){let c=content(t('book')),f=el('form');c.append(f);f.append(el('h3',t('service')));let checks=[];services.forEach(([k,p,l])=>{let label=el('label');label.className='choice';let ch=el('input');ch.type='checkbox';label.append(ch,el('span',t(k)+' — ₹'+p+' / '+l+' L'));f.append(label);let cap=el('input');cap.type='number';cap.min='1';cap.max='1000000';cap.placeholder=t('capacity');cap.disabled=true;f.append(cap);ch.onchange=()=>{cap.disabled=!ch.checked;cap.required=ch.checked;total()};cap.oninput=total;checks.push({k,p,l,ch,cap})});let estimate=el('p');f.append(estimate);function total(){let sum=checks.filter(x=>x.ch.checked).reduce((a,x)=>a+Math.ceil(Number(x.cap.value||0)*x.p/x.l),0);estimate.textContent=t('price')+': ₹'+sum}
-let date=field(f,'date','date');date.min=dateISO();let time=slotField(f),address=field(f,'address');let b=el('button',t('submit'));f.append(b);
-f.onsubmit=async e=>{e.preventDefault();let selected=checks.filter(x=>x.ch.checked);if(!selected.length){msg(t('select'));return}if(date.value<dateISO()){msg(t('date'));return}b.disabled=true;try{let items=selected.map(x=>({service:x.k,capacity:Number(x.cap.value),price:Math.ceil(Number(x.cap.value)*x.p/x.l)}));let ref=doc(db,'bookings',date.value+'_'+time.value.replace(':',''));await runTransaction(db,async tx=>{let old=await tx.get(ref);if(old.exists())throw Error(t('busy'));tx.set(ref,{uid:user.uid,customerName:profile.name||user.email,mobile:profile.mobile||'',email:user.email,items,price:items.reduce((a,x)=>a+x.price,0),date:date.value,time:time.value,address:address.value.trim(),status:'Pending',createdAt:serverTimestamp()})});await list('history');msg(t('saved'))}catch(e){msg(e.message)}finally{b.disabled=false}}}
-async function list(k){let c=content(t(k));try{let q=admin?collection(db,'bookings'):query(collection(db,'bookings'),where('uid','==',user.uid));let snap=await getDocs(q);if(snap.empty)c.append(el('p',t('empty')));snap.docs.sort((a,b)=>(b.data().date+b.data().time).localeCompare(a.data().date+a.data().time)).forEach(d=>{let v=d.data(),box=el('div');box.className='card';box.append(el('h3',t('status')+': '+t(v.status)),el('p',v.customerName+' | '+v.mobile),el('p',v.email));(v.items||[]).forEach(i=>box.append(el('p',t(i.service)+' · '+i.capacity+' L · ₹'+i.price)));if(!v.items&&v.service)box.append(el('p',t(v.service)+' · '+v.capacity+' L'));box.append(el('p',v.date+' | '+v.time+' | ₹'+v.price),el('p',v.address));if(v.actualDate)box.append(el('p',t('actual')+': '+v.actualDate),el('p',t('due')+': '+v.nextDate));if(admin){let actions=el('div');actions.className='actions';box.append(actions);[['accept','Accepted'],['reject','Rejected']].forEach(([label,status])=>actions.append(btn(t(label),async()=>{try{await runTransaction(db,async tx=>{let old=await tx.get(d.ref);if(!old.exists())throw Error(t('error'));tx.update(d.ref,{status})});await list('all');msg(t('saved'))}catch(e){msg(e.message)}})));let f=el('form'),actual=field(f,'actual','date');actual.value=v.actualDate||dateISO();actual.max=dateISO();let b=el('button',t('complete'));f.append(b);box.append(f);f.onsubmit=async e=>{e.preventDefault();try{await runTransaction(db,async tx=>{let old=await tx.get(d.ref);if(!old.exists())throw Error(t('error'));tx.update(d.ref,{status:'Completed',actualDate:actual.value,nextDate:nextDate(actual.value)})});await list('all');msg(t('saved'))}catch(e){msg(e.message)}};let move=el('form'),date=field(move,'date','date'),time=slotField(move);date.value=v.date;date.min=dateISO();time.value=v.time;move.append(el('button',t('save')));box.append(move);move.onsubmit=async e=>{e.preventDefault();try{let dest=doc(db,'bookings',date.value+'_'+time.value.replace(':',''));if(dest.id===d.id)return;await runTransaction(db,async tx=>{let old=await tx.get(d.ref),target=await tx.get(dest);if(!old.exists()||target.exists())throw Error(t('busy'));tx.set(dest,{...old.data(),date:date.value,time:time.value});tx.delete(d.ref)});await list('all');msg(t('saved'))}catch(e){msg(e.message)}}}c.append(box)})}catch(e){msg(e.message)}}
+function field(f,key,type='text'){
+ let l=el('label',t(key)),i=el('input');i.type=type;i.required=true;l.append(i);f.append(l);return i
+}
+function today(){
+ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+}
+function dateISO(){
+ let p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ let v=k=>p.find(x=>x.type===k).value;
+ return v('year')+'-'+v('month')+'-'+v('day')
+}
+function nextDate(s){
+ let [y,m,d]=s.split('-').map(Number),n=new Date(Date.UTC(y,m-1+8,1)),last=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+1,0)).getUTCDate();
+ return n.getUTCFullYear()+'-'+String(n.getUTCMonth()+1).padStart(2,'0')+'-'+String(Math.min(d,last)).padStart(2,'0')
+}
+function slotField(f){
+ let l=el('label',t('time')),s=el('select');s.required=true;
+ [['',t('choose')],...slots.map(x=>[x,x])].forEach(([v,txt])=>{let o=el('option',txt);o.value=v;s.append(o)});
+ l.append(s);f.append(l);return s
+}
+function open(k){
+ if(k==='book')return booking();
+ if(k==='history'||k==='all')return list(k);
+ if(k==='profile'){let c=content(t(k));['name','mobile','email'].forEach(x=>c.append(el('p',t(x)+': '+(profile[x]||''))))}
+}
+function booking(){
+ let c=content(t('book')),f=el('form');c.append(f);f.append(el('h3',t('service')));let checks=[];
+ services.forEach(([k,p,l])=>{
+  let label=el('label');label.className='choice';let ch=el('input');ch.type='checkbox';
+  label.append(ch,el('span',t(k)+' — ₹'+p+' / '+l+' L'));f.append(label);
+  let cap=el('input');cap.type='number';cap.min='1';cap.max='1000000';cap.placeholder=t('capacity');cap.disabled=true;f.append(cap);
+  ch.onchange=()=>{cap.disabled=!ch.checked;cap.required=ch.checked;total()};cap.oninput=total;checks.push({k,p,l,ch,cap})
+ });
+ let estimate=el('p');f.append(estimate);
+ function total(){
+  let sum=checks.filter(x=>x.ch.checked).reduce((a,x)=>a+Math.ceil(Number(x.cap.value||0)*x.p/x.l),0);
+  estimate.textContent=t('price')+': ₹'+sum
+ }
+ let date=field(f,'date','date');date.min=dateISO();let time=slotField(f),address=field(f,'address');
+ let b=el('button',t('submit'));f.append(b);
+ f.onsubmit=async e=>{
+  e.preventDefault();let selected=checks.filter(x=>x.ch.checked);
+  if(!selected.length){msg(t('select'));return}
+  if(date.value<dateISO()){msg(t('date'));return}
+  b.disabled=true;
+  try{
+   let items=selected.map(x=>({service:x.k,capacity:Number(x.cap.value),price:Math.ceil(Number(x.cap.value)*x.p/x.l)}));
+   let ref=doc(db,'bookings',date.value+'_'+time.value.replace(':',''));
+   await runTransaction(db,async tx=>{
+    let old=await tx.get(ref);if(old.exists())throw Error(t('busy'));
+    tx.set(ref,{uid:user.uid,customerName:profile.name||user.email,mobile:profile.mobile||'',email:user.email,items,price:items.reduce((a,x)=>a+x.price,0),date:date.value,time:time.value,address:address.value.trim(),status:'Pending',createdAt:serverTimestamp()})
+   });
+   await list('history');msg(t('saved'))
+  }catch(e){msg(e.message)}finally{b.disabled=false}
+ }
+}
+async function list(k){
+ let c=content(t(k));
+ try{
+  let q=admin?collection(db,'bookings'):query(collection(db,'bookings'),where('uid','==',user.uid));
+  let snap=await getDocs(q);if(snap.empty)c.append(el('p',t('empty')));
+  snap.docs.sort((a,b)=>(b.data().date+b.data().time).localeCompare(a.data().date+a.data().time)).forEach(d=>{
+   let v=d.data(),box=el('div');box.className='card';
+   box.append(el('h3',t('status')+': '+t(v.status)),el('p',v.customerName+' | '+v.mobile),el('p',v.email));
+   (v.items||[]).forEach(i=>box.append(el('p',t(i.service)+' · '+i.capacity+' L · ₹'+i.price)));
+   if(!v.items&&v.service)box.append(el('p',t(v.service)+' · '+v.capacity+' L'));
+   box.append(el('p',v.date+' | '+v.time+' | ₹'+v.price),el('p',v.address));
+   if(v.actualDate)box.append(el('p',t('actual')+': '+v.actualDate),el('p',t('due')+': '+v.nextDate));
+   if(admin){
+    let actions=el('div');actions.className='actions';box.append(actions);
+    [['accept','Accepted'],['reject','Rejected']].forEach(([label,status])=>actions.append(btn(t(label),async()=>{
+     try{
+      await runTransaction(db,async tx=>{let old=await tx.get(d.ref);if(!old.exists())throw Error(t('error'));tx.update(d.ref,{status})});
+      await list('all');msg(t('saved'))
+     }catch(e){msg(e.message)}
+    })));
+    let f=el('form'),actual=field(f,'actual','date');actual.value=v.actualDate||dateISO();actual.max=dateISO();
+    let b=el('button',t('complete'));f.append(b);box.append(f);
+    f.onsubmit=async e=>{
+     e.preventDefault();
+     try{
+      await runTransaction(db,async tx=>{let old=await tx.get(d.ref);if(!old.exists())throw Error(t('error'));tx.update(d.ref,{status:'Completed',actualDate:actual.value,nextDate:nextDate(actual.value)})});
+      await list('all');msg(t('saved'))
+     }catch(e){msg(e.message)}
+    };
+    let move=el('form'),date=field(move,'date','date'),time=slotField(move);
+    date.value=v.date;date.min=dateISO();time.value=v.time;move.append(el('button',t('save')));box.append(move);
+    move.onsubmit=async e=>{
+     e.preventDefault();
+     try{
+      let dest=doc(db,'bookings',date.value+'_'+time.value.replace(':',''));if(dest.id===d.id)return;
+      await runTransaction(db,async tx=>{
+       let old=await tx.get(d.ref),target=await tx.get(dest);
+       if(!old.exists()||target.exists())throw Error(t('busy'));
+       tx.set(dest,{...old.data(),date:date.value,time:time.value});tx.delete(d.ref)
+      });
+      await list('all');msg(t('saved'))
+     }catch(e){msg(e.message)}
+    }
+   }
+   c.append(box)
+  })
+ }catch(e){msg(e.message)}
+}
 translate();
-</script></body></html>
+</script>
+</body>
+</html>
