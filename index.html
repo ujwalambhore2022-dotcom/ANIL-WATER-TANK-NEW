@@ -46,7 +46,6 @@ footer{margin-top:auto;padding:20px 10px 14px}
 @keyframes waterPulse{0%,100%{height:31px;opacity:.75}50%{height:40px;opacity:1}}
 @keyframes dropRise{0%,100%{transform:translateY(8px) scale(.85);opacity:.45}50%{transform:translateY(-10px) scale(1.15);opacity:1}}
 @keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
-
 section{
  background:linear-gradient(145deg,#0b3855,#06243b);
  border:1px solid #4bdfff99;border-radius:24px;padding:24px;margin:18px 0;
@@ -130,8 +129,6 @@ a{color:#7ceaff;text-shadow:0 0 8px #00cfff55}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{transition:none!important;animation:none!important}
 }
-
-
 /* Welcome-screen animated feature: fills the unused mobile viewport area */
 body.welcome-view .water-showcase{display:none}
 #home{
@@ -192,7 +189,10 @@ body.welcome-view .water-showcase{display:none}
  .cleaning-stage{height:125px}
  #home .welcome-animation{margin-top:18px}
 }
-
+/* Added only for the password visibility control */
+.password-row{display:flex;gap:8px;align-items:center;width:100%}
+.password-row input{flex:1;min-width:0}
+.password-row button{white-space:nowrap}
 </style>
 </head>
 <body class="welcome-view">
@@ -228,7 +228,10 @@ body.welcome-view .water-showcase{display:none}
  <form id="authForm">
   <div id="regFields" class="hide"><input id="name"><input id="mobile" type="tel" pattern="[0-9]{10}" maxlength="10"></div>
   <input id="email" type="email" required>
-  <input id="password" type="password" minlength="6" required>
+  <div class="password-row">
+   <input id="password" type="password" minlength="6" required>
+   <button type="button" id="togglePassword" class="secondary">SHOW</button>
+  </div>
   <button id="authSubmit"></button>
  </form>
  <button id="switch" class="secondary"></button>
@@ -239,6 +242,7 @@ body.welcome-view .water-showcase{display:none}
  <h2 id="dashTitle"></h2><p id="welcome"></p>
  <div class="grid" id="menu"></div>
  <button id="logout"></button>
+ <button id="dashBack" class="secondary" type="button">BACK</button>
 </section>
 <section id="content" class="hide"></section>
 <p id="message" role="status"></p>
@@ -293,7 +297,14 @@ function authUI(){
 function translate(){document.documentElement.lang=lang;$('lang').value=lang;$('langLabel').textContent=t('lang');$('next').textContent=t('next');authUI();if(user)dashboard()}
 $('lang').onchange=()=>{lang=$('lang').value;localStorage.setItem('lang',lang);translate()};
 $('next').onclick=()=>{document.body.classList.remove('welcome-view');mode='login';authUI();page('auth')};
-$('back').onclick=()=>page('home');
+function goHome(){document.body.classList.add('welcome-view');page('home')}
+$('back').onclick=goHome;
+$('dashBack').onclick=goHome;
+$('togglePassword').onclick=()=>{
+ const p=$('password'),b=$('togglePassword');
+ if(p.type==='password'){p.type='text';b.textContent='HIDE'}
+ else{p.type='password';b.textContent='SHOW'}
+};
 $('switch').onclick=()=>{mode=mode==='login'?'register':'login';authUI()};
 $('forgot').onclick=async()=>{
  try{if(!$('email').reportValidity())return;await sendPasswordResetEmail(auth,$('email').value.trim());msg(t('reset'))}
