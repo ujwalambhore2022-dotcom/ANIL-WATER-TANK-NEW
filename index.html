@@ -105,6 +105,25 @@ footer{text-align:center;color:#bdeeff;font-size:13px;line-height:1.8}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 a{color:#7ceaff;text-shadow:0 0 8px #00cfff55}
 
+/* Contact Us */
+.contact-us{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:12px auto;
+}
+.contact-us a{
+ display:inline-block;
+ text-decoration:none;
+ text-shadow:none;
+}
+.contact-us a button{
+ margin:5px;
+ min-width:145px;
+}
+
 @media(max-width:600px){
  body{width:100%;overflow-x:hidden}
  main{
@@ -329,7 +348,19 @@ body.welcome-view .water-showcase{display:none}
 </section>
 
 <footer>
- ANIL JAMADHADE WATER TANK CLEANING SERVICES<br>
+ <strong>CONTACT US</strong><br>
+ ANIL JAMADHADE WATER TANK CLEANING SERVICES
+
+ <div class="contact-us">
+  <a href="tel:+917498442257">
+   <button type="button">📞 CALL ANIL</button>
+  </a>
+
+  <a href="https://wa.me/917498442257" target="_blank" rel="noopener noreferrer">
+   <button type="button" class="secondary">💬 WHATSAPP ANIL</button>
+  </a>
+ </div>
+
  <a href="tel:+917498442257">+91 7498442257</a>
 </footer>
 
@@ -714,20 +745,34 @@ function open(k){
  }
 }
 
-/* Create unique Order ID */
+/* Create globally sequential numeric Order ID */
 async function createOrder(orderData){
  const bookingRef=doc(collection(db,'bookings'));
+ const counterRef=doc(db,'system','orderCounter');
 
- // Firestore document ID is unique for each booking.
- const orderId='AJ-'+bookingRef.id.toUpperCase();
+ let orderId=0;
 
- await setDoc(bookingRef,{
-  ...orderData,
-  orderId,
-  createdAt:serverTimestamp()
+ await runTransaction(db,async tx=>{
+  const counterSnap=await tx.get(counterRef);
+
+  const current=counterSnap.exists()
+   ? Number(counterSnap.data().value)||0
+   : 0;
+
+  const next=current+1;
+
+  orderId=next;
+
+  tx.set(counterRef,{value:next});
+
+  tx.set(bookingRef,{
+   ...orderData,
+   orderId:next,
+   createdAt:serverTimestamp()
+  });
  });
 
- return orderId;
+ return String(orderId);
 }
 
 /* Customer booking form */
@@ -905,10 +950,13 @@ function sortNewestFirst(docs){
  });
 }
 
-/* Show old bookings even if they don't have an Order ID */
+/* Display numeric Order ID */
 function displayOrderId(v,docId){
- return v.orderId||
-  ('AJ-OLD-'+String(docId).slice(-8).toUpperCase());
+ if(Number.isInteger(v.orderId)&&v.orderId>0){
+  return String(v.orderId);
+ }
+
+ return v.orderId ? String(v.orderId) : 'OLD';
 }
 
 /* Customer history and Admin bookings */
