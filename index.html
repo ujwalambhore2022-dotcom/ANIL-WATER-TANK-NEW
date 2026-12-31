@@ -1265,16 +1265,48 @@ filteredBookings.forEach(d=>{
     box.append(el('p',t(v.service)+' · '+v.capacity+' L'));
    }
 
-   box.append(
-    el('p',(v.date||'')+' | '+(v.time||'')+' | ₹'+(v.price||0)),
-    el('p',v.address||'')
-   );
+   const originalDate=v.originalDate||v.date||'';
+const originalTime=v.originalTime||v.time||'';
 
-   if(v.actualDate){
-    box.append(
-     el('p',t('actual')+': '+v.actualDate),
-     el('p',t('due')+': '+(v.nextDate||''))
-    );
+const actualBox=el('div');
+actualBox.className='actual-date';
+
+const actualLabel=el('span','1. ORIGINAL BOOKING DATE');
+actualLabel.className='date-label';
+
+actualBox.append(
+ actualLabel,
+ el('span',originalDate+' | '+originalTime)
+);
+box.append(actualBox);
+
+if(v.isRescheduled){
+ const rescheduledBox=el('div');
+ rescheduledBox.className='rescheduled-date';
+
+ const rescheduledLabel=el('span','2. RESCHEDULED DATE');
+ rescheduledLabel.className='date-label';
+
+ rescheduledBox.append(
+  rescheduledLabel,
+  el('span',(v.date||'')+' | '+(v.time||''))
+ );
+ box.append(rescheduledBox);
+}
+
+if(v.nextDate){
+ const nextBox=el('div');
+ nextBox.className='next-cleaning-date';
+
+ nextBox.textContent=
+  '3. NEXT CLEANING DATE: '+v.nextDate;
+
+ box.append(nextBox);
+}
+
+const locationBox=el('div','4. CUSTOMER LOCATION: '+(v.address||''));
+locationBox.className='booking-location';
+box.append(locationBox);
    }
 
    /* Admin actions */
@@ -1393,10 +1425,28 @@ filteredBookings.forEach(d=>{
          throw Error('This booking cannot be rescheduled.');
         }
 
-        tx.update(d.ref,{
-         date:newBookingDate.value,
-         time:newBookingTime.value
-        });
+        const oldData=old.data();
+
+const changed=
+ newBookingDate.value!==oldData.date ||
+ newBookingTime.value!==oldData.time;
+
+const updateData={
+ date:newBookingDate.value,
+ time:newBookingTime.value
+};
+
+if(changed){
+ updateData.originalDate=
+  oldData.originalDate||oldData.date;
+
+ updateData.originalTime=
+  oldData.originalTime||oldData.time;
+
+ updateData.isRescheduled=true;
+}
+
+tx.update(d.ref,updateData);
        });
 
        await list('all');
