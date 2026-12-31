@@ -1066,30 +1066,43 @@ if(admin && k==='all'){
    return;
   }
 
-  const bookingDocs=sortNewestFirst([...snap.docs])
-.filter(d=>{
- if(!searchTerm.trim()) return true;
+ const term=searchTerm.trim().toLowerCase();
 
+const bookingDocs=sortNewestFirst([...snap.docs]);
+
+function matchRank(d){
  const v=d.data();
 
- const searchable=[
-  v.customerName,
-  v.date,
-  v.originalDate,
-  v.actualDate,
-  v.nextDate,
-  displayOrderId(v,d.id)
- ].join(' ').toLowerCase();
+ const id=displayOrderId(v,d.id).toLowerCase();
+ const name=(v.customerName||'').toLowerCase();
 
- return searchable.includes(searchTerm.trim().toLowerCase());
-});
+ const values=[
+  id,
+  name,
+  v.date||'',
+  v.originalDate||'',
+  v.actualDate||'',
+  v.nextDate||''
+ ].map(x=>String(x).toLowerCase());
 
-if(!bookingDocs.length){
+ if(!term) return 0;
+ if(values.some(x=>x===term)) return 0;
+ if(values.some(x=>x.startsWith(term))) return 1;
+ if(values.some(x=>x.includes(term))) return 2;
+
+ return 99;
+}
+
+const filteredBookings=bookingDocs
+ .filter(d=>matchRank(d)!==99)
+ .sort((a,b)=>matchRank(a)-matchRank(b));
+
+if(!filteredBookings.length){
  c.append(el('p','No matching bookings found.'));
  return;
 }
 
-bookingDocs.forEach(d=>{
+filteredBookings.forEach(d=>{
    const v=d.data();
    const box=el('div');
 
