@@ -1510,7 +1510,7 @@ const filtered = docs.filter(d => {
 
  console.log('SEARCH DATA:', d.data());
   const v = d.data();
-
+if (/^\d+$/.test(term)) return String(v.orderId) === term;
   const searchData = [
     displayOrderId(v, d.id),
     d.id,
