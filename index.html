@@ -1436,8 +1436,20 @@ async function list(k){
   const docs=sortNewestFirst([...snap.docs]);
   
   /* SEARCH */
-const searchBox=el('div');
-searchBox.className='booking-search';
+const searchBtn=el('button');
+searchBtn.textContent='Search';
+searchBtn.type='button';
+
+searchBox.append(searchInput,searchBtn);
+c.append(searchBox);
+
+searchBtn.addEventListener('click',showBookings);
+
+searchInput.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    showBookings();
+  }
+});
 
 const searchInput=el('input');
 searchInput.type='search';
