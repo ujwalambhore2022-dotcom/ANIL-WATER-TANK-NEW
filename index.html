@@ -707,7 +707,10 @@ function page(id){
  });
  msg('');
 }
-
+$('next').addEventListener('click',()=>{
+ page('auth');
+ $('authTitle').textContent=t('login');
+});
 function authUI(){
  const reg=mode==='register';
 
