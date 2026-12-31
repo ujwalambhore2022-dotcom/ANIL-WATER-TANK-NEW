@@ -1504,8 +1504,10 @@ searchInput.addEventListener('keydown',function(e){
    c.querySelectorAll('.booking-card,.booking-empty')
  .forEach(node=>node.remove());
 const term = searchInput.value.trim().toLowerCase();
-
+   
+alert('Search: ' + searchInput.value + ' | Bookings: ' + docs.length);
 const filtered = docs.filter(d => {
+
  console.log('SEARCH DATA:', d.data());
   const v = d.data();
 
