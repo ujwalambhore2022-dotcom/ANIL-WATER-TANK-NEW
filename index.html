@@ -1500,7 +1500,7 @@ searchInput.addEventListener('keydown',function(e){
   /* DISPLAY BOOKINGS */
   function showBookings(){
    alert('SEARCH FUNCTION WORKING');
-   alert('Total bookings: ' + docs.length);
+   console.log('TOTAL BOOKINGS:', docs.length);
    c.querySelectorAll('.booking-card,.booking-empty')
  .forEach(node=>node.remove());
 const term = searchInput.value.trim().toLowerCase();
