@@ -1499,6 +1499,8 @@ searchInput.addEventListener('keydown',function(e){
 
   /* DISPLAY BOOKINGS */
   function showBookings(){
+   c.querySelectorAll('.booking-card,.booking-empty')
+ .forEach(node=>node.remove());
 const term = searchInput.value.trim().toLowerCase();
 
 const filtered = docs.filter(d => {
