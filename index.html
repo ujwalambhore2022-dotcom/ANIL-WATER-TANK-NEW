@@ -1505,19 +1505,18 @@ searchInput.addEventListener('keydown',function(e){
     .forEach(node=>node.remove());
 
    const term=searchInput.value.trim().toLowerCase();
+const filtered=docs.filter(d=>{
+  const v=d.data();
+  const order=String(displayOrderId(v,d.id)).toLowerCase();
 
-   const filtered=docs.filter(d=>{
-    const v=d.data();
-
-    const order=String(displayOrderId(v,d.id)).toLowerCase();
-
-    return (
-     order.includes(term)||
-     (v.customerName||'').toLowerCase().includes(term)||
-     (v.mobile||'').toLowerCase().includes(term)||
-     (v.email||'').toLowerCase().includes(term)
-    );
-   });
+  return (
+    order.includes(term)||
+    String(v.customerName||'').toLowerCase().includes(term)||
+    String(v.mobile||'').toLowerCase().includes(term)||
+    String(v.email||'').toLowerCase().includes(term)||
+    String(v.address||'').toLowerCase().includes(term)
+  );
+});
 
    if(filtered.length===0){
     const empty=el(
