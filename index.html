@@ -1435,16 +1435,29 @@ async function list(k){
   const snap=await getDocs(q);
   const docs=sortNewestFirst([...snap.docs]);
   
-  /* SEARCH */
-  const searchBox=el('div');
-searchBox.className='booking-search';
   
+/* SEARCH */
+const searchBox=el('div');
+searchBox.className='booking-search';
+
 const searchInput=el('input');
 searchInput.type='search';
 searchInput.placeholder='Search by Order ID / Name / Mobile';
-searchBox.append(searchInput);
+
+const searchBtn=el('button');
+searchBtn.textContent='Search';
+searchBtn.type='button';
+
+searchBox.append(searchInput,searchBtn);
 c.append(searchBox);
 
+searchBtn.addEventListener('click',showBookings);
+
+searchInput.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    showBookings();
+  }
+});
   /* DATE FORMAT */
   function showDate(value){
    if(!value)return 'Not available';
