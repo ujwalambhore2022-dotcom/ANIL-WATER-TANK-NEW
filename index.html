@@ -1260,16 +1260,16 @@ async function list(k){
 
   const snap=await getDocs(q);
   const docs=sortNewestFirst([...snap.docs]);
-
+  
   /* SEARCH */
-  const searchBox=el('div');
-  searchBox.className='booking-search';
+const searchBox=el('div');
+searchBox.className='booking-search';
 
-  const searchInput=el('input');
-  searchInput.type='search';
-  searchInput.placeholder='Search by Order ID / Name / Mobile';
-  searchBox.append(searchInput);
-  c.append(searchBox);
+const searchInput=el('input');
+searchInput.type='search';
+searchInput.placeholder='Search by Order ID / Name / Mobile';
+searchBox.append(searchInput);
+c.append(searchBox);
 
   /* DATE FORMAT */
   function showDate(value){
@@ -1402,58 +1402,59 @@ async function list(k){
     total.className='booking-customer';
     box.append(total);
 
-    /* ORIGINAL BOOKING DATE */
-    const originalDate=v.originalDate||v.date;
-    const originalTime=v.originalTime||v.time||'';
+    /* 1. ORIGINAL BOOKING DATE */
+const originalDate=v.originalDate||v.date;
+const originalTime=v.originalTime||v.time||'';
 
-    box.append(
-     makePanel(
-      '📅',
-      'ORIGINAL BOOKING',
-      'Original Booking Date',
-      showDate(originalDate)+' '+originalTime
-     )
-    );
+box.append(
+ makePanel(
+  '📅',
+  '1. Original Booking Date',
+  'ACTUAL BOOKING DATE',
+  showDate(originalDate)+' | '+originalTime
+ )
+);
 
-    /* RESCHEDULED DATE */
-    if(
-     v.originalDate&&
-     (v.originalDate!==v.date||v.originalTime!==v.time)
-    ){
-     box.append(
-      makePanel(
-       '🔄',
-       'RESCHEDULED',
-       'New Booking Date',
-       showDate(v.date)+' '+(v.time||''),
-       'gold-panel'
-      )
-     );
-    }
+/* 2. RESCHEDULED DATE */
+const isRescheduled=
+ v.originalDate &&
+ (v.originalDate!==v.date||v.originalTime!==v.time);
 
-    /* NEXT CLEANING DATE */
-    if(v.nextDate){
-     box.append(
-      makePanel(
-       '🟢',
-       'NEXT CLEANING',
-       'Next Cleaning Date',
-       showDate(v.nextDate),
-       'green-panel'
-      )
-     );
-    }
+box.append(
+ makePanel(
+  '🔄',
+  '2. Rescheduled Date',
+  'RESCHEDULED DATE',
+  isRescheduled
+   ?showDate(v.date)+' | '+(v.time||'')
+   :'Not Rescheduled',
+  'gold-panel'
+ )
+);
 
-    /* CUSTOMER LOCATION */
-    box.append(
-     makePanel(
-      '📍',
-      'LOCATION',
-      'Customer Location',
-      v.address||'No address',
-      'purple-panel'
-     )
-    );
+/* 3. NEXT CLEANING DATE */
+box.append(
+ makePanel(
+  '🗓️',
+  '3. Next Cleaning Date',
+  'NEXT CLEANING DATE',
+  v.nextDate
+   ?showDate(v.nextDate)
+   :'Available after cleaning',
+  'green-panel'
+ )
+);
+
+/* 4. CUSTOMER LOCATION */
+box.append(
+ makePanel(
+  '📍',
+  '4. Customer Location',
+  'CUSTOMER LOCATION',
+  v.address||'No address',
+  'purple-panel'
+ )
+);
 
     /* ADMIN ACTIONS */
     if(admin){
