@@ -306,7 +306,23 @@ body.welcome-view .water-showcase{display:none}
  border:1px solid #FFD66B;
  box-shadow:0 0 10px #FFC94B33;
 }
-
+/* ADMIN ALL BOOKINGS SEARCH */
+.booking-search{
+ display:block;
+ width:100%;
+ margin:12px 0 18px;
+ padding:14px;
+ color:#FFFFFF;
+ background:#031A2D;
+ border:1px solid #55DFFF;
+ border-radius:13px;
+ box-shadow:0 0 12px #00DFFF33;
+ outline:none;
+ font-size:15px;
+}
+.booking-search::placeholder{
+ color:#9CC8D8;
+}
 </style>
 </head>
 
@@ -1017,9 +1033,24 @@ function displayOrderId(v,docId){
 }
 
 /* Customer history and Admin bookings */
-async function list(k){
+async function list(k,searchTerm=''){
  const c=content(t(k));
+/* SEARCH ONLY IN ADMIN ALL BOOKINGS */
+if(admin && k==='all'){
 
+ const searchInput=el('input');
+
+ searchInput.type='search';
+ searchInput.className='booking-search';
+ searchInput.placeholder='🔍 Search Customer Name / Date / Order ID';
+ searchInput.value=searchTerm;
+
+ const searchButton=btn('SEARCH',()=>{
+  list('all',searchInput.value);
+ });
+
+ c.append(searchInput,searchButton);
+}
  try{
   const q=admin
    ?collection(db,'bookings')
@@ -1035,7 +1066,30 @@ async function list(k){
    return;
   }
 
-  sortNewestFirst([...snap.docs]).forEach(d=>{
+  const bookingDocs=sortNewestFirst([...snap.docs])
+.filter(d=>{
+ if(!searchTerm.trim()) return true;
+
+ const v=d.data();
+
+ const searchable=[
+  v.customerName,
+  v.date,
+  v.originalDate,
+  v.actualDate,
+  v.nextDate,
+  displayOrderId(v,d.id)
+ ].join(' ').toLowerCase();
+
+ return searchable.includes(searchTerm.trim().toLowerCase());
+});
+
+if(!bookingDocs.length){
+ c.append(el('p','No matching bookings found.'));
+ return;
+}
+
+bookingDocs.forEach(d=>{
    const v=d.data();
    const box=el('div');
 
