@@ -1507,6 +1507,7 @@ searchInput.addEventListener('keydown',function(e){
    const term=searchInput.value.trim().toLowerCase();
 const filtered=docs.filter(d=>{
   const v=d.data();
+ if (/^\d+$/.test(term) && term.length <= 4) return Number(v.orderId) === Number(term);
   const order=String(displayOrderId(v,d.id)).toLowerCase();
 
   return (
