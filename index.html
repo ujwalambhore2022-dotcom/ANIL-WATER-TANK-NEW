@@ -1499,39 +1499,25 @@ searchInput.addEventListener('keydown',function(e){
 
   /* DISPLAY BOOKINGS */
   function showBookings(){
-   alert('SEARCH FUNCTION WORKING');
-   console.log('TOTAL BOOKINGS:', docs.length);
+
+   // REMOVE OLD CARDS AND OLD EMPTY MESSAGES
    c.querySelectorAll('.booking-card,.booking-empty')
- .forEach(node=>node.remove());
-const term = searchInput.value.trim().toLowerCase();
-   
-alert('Search: ' + searchInput.value + ' | Bookings: ' + docs.length);
-const filtered = docs.filter(d => {
+    .forEach(node=>node.remove());
 
- console.log('SEARCH DATA:', d.data());
-  const v = d.data();
-if (/^\d+$/.test(term)) return String(v.orderId) === term;
-  const searchData = [
-    displayOrderId(v, d.id),
-    d.id,
-    v.orderId,
-    v.orderNumber,
-    v.customerName,
-    v.name,
-    v.mobile,
-    v.phone,
-    v.email,
-    v.customerEmail,
-    v.address,
-    v.location
-  ];
+   const term=searchInput.value.trim().toLowerCase();
+const filtered=docs.filter(d=>{
+  const v=d.data();
+  const order=String(displayOrderId(v,d.id)).toLowerCase();
 
-  return searchData.some(value =>
-    String(value || '').toLowerCase().includes(term)
+  return (
+    order.includes(term)||
+    String(v.customerName||'').toLowerCase().includes(term)||
+    String(v.mobile||'').toLowerCase().includes(term)||
+    String(v.email||'').toLowerCase().includes(term)||
+    String(v.address||'').toLowerCase().includes(term)
   );
 });
-   alert('FILTER COMPLETE');
-alert('MATCHED BOOKINGS: ' + filtered.length);
+
    if(filtered.length===0){
     const empty=el(
      'p',
