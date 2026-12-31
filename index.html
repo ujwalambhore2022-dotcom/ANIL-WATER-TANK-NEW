@@ -1506,6 +1506,7 @@ searchInput.addEventListener('keydown',function(e){
 const term = searchInput.value.trim().toLowerCase();
 
 const filtered = docs.filter(d => {
+ console.log('SEARCH DATA:', d.data());
   const v = d.data();
 
   const searchData = [
