@@ -507,33 +507,21 @@ body.welcome-view .water-showcase{display:none}
 </footer>
 
 </main>
-
+ 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- sendPasswordResetEmail,
- signOut,
- onAuthStateChanged
+ getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+ sendPasswordResetEmail,signOut,onAuthStateChanged
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 
 import {
- getFirestore,
- doc,
- getDoc,
- setDoc,
- collection,
- query,
- where,
- getDocs,
- runTransaction,
- serverTimestamp
+ getFirestore,doc,getDoc,setDoc,collection,query,where,getDocs,
+ runTransaction,serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
-/* Firebase connection */
+/* FIREBASE CONNECTION */
 const app=initializeApp({
  apiKey:'AIzaSyDhxl3WPYqFeIWWJ3k_gNhrViz_FmrHmzY',
  authDomain:'anil-tank-cleaning-portal.firebaseapp.com',
@@ -548,7 +536,7 @@ const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const ADMIN='lrsdm2mJktdk8M9est23ziB9LlG3';
 
-/* Language translations */
+/* LANGUAGE */
 const keys=[
  'lang','next','login','register','forgot','back',
  'name','mobile','email','password',
@@ -707,7 +695,6 @@ $('switch').onclick=()=>{
 $('forgot').onclick=async()=>{
  try{
   if(!$('email').reportValidity())return;
-
   await sendPasswordResetEmail(auth,$('email').value.trim());
   msg(t('reset'));
  }catch(e){
@@ -715,7 +702,7 @@ $('forgot').onclick=async()=>{
  }
 };
 
-/* Login and registration */
+/* LOGIN AND REGISTRATION */
 $('authForm').onsubmit=async e=>{
  e.preventDefault();
  $('authSubmit').disabled=true;
@@ -735,10 +722,7 @@ $('authForm').onsubmit=async e=>{
    const c=await createUserWithEmailAndPassword(auth,email,pass);
 
    await setDoc(doc(db,'users',c.user.uid),{
-    name,
-    mobile,
-    email,
-    createdAt:serverTimestamp()
+    name,mobile,email,createdAt:serverTimestamp()
    });
 
    profile={name,mobile,email};
@@ -757,7 +741,7 @@ $('authForm').onsubmit=async e=>{
  }
 };
 
-/* Restore signed-in user */
+/* RESTORE SIGNED-IN USER */
 onAuthStateChanged(auth,async u=>{
  user=u;
  admin=!!u&&u.uid===ADMIN;
@@ -778,7 +762,7 @@ onAuthStateChanged(auth,async u=>{
  }
 });
 
-/* Dashboard */
+/* DASHBOARD */
 function dashboard(){
  if(!user)return;
 
@@ -786,7 +770,6 @@ function dashboard(){
  $('dashTitle').textContent=t(admin?'admin':'dash');
  $('welcome').textContent=profile.name||user.email;
  $('logout').textContent=t('logout');
-
  $('menu').replaceChildren();
 
  (admin?['all','profile']:['profile','book','history']).forEach(k=>{
@@ -803,16 +786,13 @@ $('logout').onclick=async()=>{
  }
 };
 
-/* Content page */
+/* CONTENT PAGE */
 function content(title){
  page('content');
 
  const c=$('content');
  c.classList.remove('booking-page');
- c.replaceChildren(
-  el('h2',title),
-  btn(t('back'),dashboard)
- );
+ c.replaceChildren(el('h2',title),btn(t('back'),dashboard));
 
  return c;
 }
@@ -839,11 +819,10 @@ function dateISO(){
  }).formatToParts(new Date());
 
  const v=k=>p.find(x=>x.type===k).value;
-
  return v('year')+'-'+v('month')+'-'+v('day');
 }
 
-/* Add 8 months for next cleaning date */
+/* ADD 8 MONTHS */
 function nextDate(s){
  const [y,m,d]=s.split('-').map(Number);
  const n=new Date(Date.UTC(y,m-1+8,1));
@@ -872,10 +851,9 @@ function slotField(f){
  return s;
 }
 
-/* Dashboard navigation */
+/* DASHBOARD NAVIGATION */
 function open(k){
  if(k==='book')return booking();
-
  if(k==='history'||k==='all')return list(k);
 
  if(k==='profile'){
@@ -887,7 +865,7 @@ function open(k){
  }
 }
 
-/* Create globally sequential numeric Order ID */
+/* CREATE ORDER ID */
 async function createOrder(orderData){
  const bookingRef=doc(collection(db,'bookings'));
  const counterRef=doc(db,'system','orderCounter');
@@ -898,11 +876,10 @@ async function createOrder(orderData){
   const counterSnap=await tx.get(counterRef);
 
   const current=counterSnap.exists()
-   ? Number(counterSnap.data().value)||0
-   : 0;
+   ?Number(counterSnap.data().value)||0
+   :0;
 
   const next=current+1;
-
   orderId=next;
 
   tx.set(counterRef,{value:next});
@@ -917,19 +894,17 @@ async function createOrder(orderData){
  return String(orderId);
 }
 
-/* Customer booking form */
+/* CUSTOMER BOOKING */
 function booking(){
  const c=content(t('book'));
  c.classList.add('booking-page');
 
  const banner=el('div');
  banner.className='booking-banner';
-
  banner.append(
   el('h3','💧 '+t('book')),
   el('p','स्वच्छ टाकी • सुरक्षित पाणी • विश्वासार्ह सेवा')
  );
-
  c.append(banner);
 
  const f=el('form');
@@ -952,11 +927,7 @@ function booking(){
   const ch=el('input');
   ch.type='checkbox';
 
-  label.append(
-   ch,
-   el('span',t(k)+' — ₹'+p+' / '+l+' L')
-  );
-
+  label.append(ch,el('span',t(k)+' — ₹'+p+' / '+l+' L'));
   item.append(label);
 
   const cap=el('input');
@@ -976,7 +947,6 @@ function booking(){
   };
 
   cap.oninput=total;
-
   checks.push({k,p,l,ch,cap});
  });
 
@@ -1059,8 +1029,13 @@ function booking(){
     email:user.email,
     items,
     price:items.reduce((a,x)=>a+x.price,0),
+
+    // ORIGINAL BOOKING DATE IS SAVED
     date:date.value,
     time:time.value,
+    originalDate:date.value,
+    originalTime:time.value,
+
     address:address.value.trim(),
     status:'Pending'
    });
@@ -1076,7 +1051,7 @@ function booking(){
  };
 }
 
-/* Newest bookings first */
+/* NEWEST BOOKINGS FIRST */
 function sortNewestFirst(docs){
  return docs.sort((a,b)=>{
   const x=a.data();
@@ -1092,34 +1067,27 @@ function sortNewestFirst(docs){
  });
 }
 
-/* Display numeric Order ID */
+/* ORDER ID */
 function displayOrderId(v,docId){
  if(Number.isInteger(v.orderId)&&v.orderId>0){
   return String(v.orderId);
  }
-
- return v.orderId ? String(v.orderId) : 'OLD';
+ return v.orderId?String(v.orderId):'OLD';
 }
 
-/* Customer history and Admin bookings */
+/* ADMIN AND CUSTOMER BOOKINGS */
 async function list(k){
-
  const c=content(t(k));
 
  try{
-
   const q=admin
    ?collection(db,'bookings')
-   :query(
-      collection(db,'bookings'),
-      where('uid','==',user.uid)
-    );
+   :query(collection(db,'bookings'),where('uid','==',user.uid));
 
   const snap=await getDocs(q);
-
   const docs=sortNewestFirst([...snap.docs]);
 
-  // SEARCH BOX
+  /* SEARCH */
   const searchBox=el('div');
   searchBox.className='booking-search';
 
@@ -1129,12 +1097,11 @@ async function list(k){
   searchBox.append(searchInput);
   c.append(searchBox);
 
-  // DATE FORMAT
+  /* DATE FORMAT */
   function showDate(value){
    if(!value)return 'Not available';
 
    const d=new Date(value+'T00:00:00');
-
    if(isNaN(d.getTime()))return value;
 
    return d.toLocaleDateString('en-IN',{
@@ -1144,9 +1111,8 @@ async function list(k){
    });
   }
 
-  // COLOURED INFORMATION PANEL
+  /* INFORMATION PANEL */
   function makePanel(icon,label,heading,value,extraClass=''){
-
    const panel=el('div');
    panel.className='booking-panel '+extraClass;
 
@@ -1167,47 +1133,48 @@ async function list(k){
    val.className='b-value';
 
    panel.append(ic,info,val);
-
    return panel;
   }
 
-  // DISPLAY BOOKINGS
+  /* DISPLAY BOOKINGS */
   function showBookings(){
 
-   const oldCards=c.querySelectorAll('.booking-card');
-   oldCards.forEach(card=>card.remove());
+   // REMOVE OLD CARDS AND OLD EMPTY MESSAGES
+   c.querySelectorAll('.booking-card,.booking-empty')
+    .forEach(node=>node.remove());
 
    const term=searchInput.value.trim().toLowerCase();
 
    const filtered=docs.filter(d=>{
-
     const v=d.data();
 
     const order=String(displayOrderId(v,d.id)).toLowerCase();
 
     return (
-     order.includes(term) ||
-     (v.customerName||'').toLowerCase().includes(term) ||
-     (v.mobile||'').toLowerCase().includes(term) ||
+     order.includes(term)||
+     (v.customerName||'').toLowerCase().includes(term)||
+     (v.mobile||'').toLowerCase().includes(term)||
      (v.email||'').toLowerCase().includes(term)
     );
    });
 
    if(filtered.length===0){
-    const empty=el('p',term?'No matching bookings found.':t('empty'));
+    const empty=el(
+     'p',
+     term?'No matching bookings found.':t('empty')
+    );
     empty.className='booking-empty';
     c.append(empty);
     return;
    }
 
    filtered.forEach(d=>{
-
     const v=d.data();
 
     const box=el('div');
     box.className='booking-card';
 
-    // TOP SECTION
+    /* TOP */
     const top=el('div');
     top.className='booking-top';
 
@@ -1217,24 +1184,28 @@ async function list(k){
     );
     order.className='booking-order';
 
-    const status=el('span',t(v.status)||v.status||'Pending');
+    const status=el(
+     'span',
+     t(v.status)||v.status||'Pending'
+    );
     status.className='booking-status '+(v.status||'Pending');
 
     top.append(order,status);
     box.append(top);
 
-    // CUSTOMER DETAILS
+    /* CUSTOMER DETAILS */
     const customer=el('div');
     customer.className='booking-customer';
 
-    const name=el('p','👤 '+(v.customerName||'Customer'));
-    const mobile=el('p','📱 '+(v.mobile||'Not available'));
-    const email=el('p','✉️ '+(v.email||'Not available'));
+    customer.append(
+     el('p','👤 '+(v.customerName||'Customer')),
+     el('p','📱 '+(v.mobile||'Not available')),
+     el('p','✉️ '+(v.email||'Not available'))
+    );
 
-    customer.append(name,mobile,email);
     box.append(customer);
 
-    // SERVICE DETAILS
+    /* SERVICES */
     (v.items||[]).forEach(i=>{
      const service=el(
       'p',
@@ -1250,11 +1221,14 @@ async function list(k){
      );
     }
 
-    const total=el('p','💰 Total Amount: ₹'+(v.price||0));
+    const total=el(
+     'p',
+     '💰 Total Amount: ₹'+(v.price||0)
+    );
     total.className='booking-customer';
     box.append(total);
 
-    // ORIGINAL BOOKING DATE
+    /* ORIGINAL BOOKING DATE */
     const originalDate=v.originalDate||v.date;
     const originalTime=v.originalTime||v.time||'';
 
@@ -1267,12 +1241,11 @@ async function list(k){
      )
     );
 
-    // RESCHEDULED DATE
+    /* RESCHEDULED DATE */
     if(
-     v.originalDate &&
-     (v.originalDate!==v.date || v.originalTime!==v.time)
+     v.originalDate&&
+     (v.originalDate!==v.date||v.originalTime!==v.time)
     ){
-
      box.append(
       makePanel(
        '🔄',
@@ -1284,9 +1257,8 @@ async function list(k){
      );
     }
 
-    // NEXT CLEANING DATE
+    /* NEXT CLEANING DATE */
     if(v.nextDate){
-
      box.append(
       makePanel(
        '🟢',
@@ -1298,7 +1270,7 @@ async function list(k){
      );
     }
 
-    // CUSTOMER LOCATION
+    /* CUSTOMER LOCATION */
     box.append(
      makePanel(
       '📍',
@@ -1309,56 +1281,46 @@ async function list(k){
      )
     );
 
-    // ADMIN ACTIONS
+    /* ADMIN ACTIONS */
     if(admin){
-
      const actions=el('div');
      actions.className='booking-actions';
-
      box.append(actions);
 
-     // ACCEPT / REJECT
+     /* ACCEPT / REJECT */
      if(v.status==='Pending'){
+      [['accept','Accepted'],['reject','Rejected']].forEach(
+       ([label,newStatus])=>{
+        actions.append(
+         btn(t(label),async()=>{
+          try{
+           await runTransaction(db,async tx=>{
+            const old=await tx.get(d.ref);
 
-      [['accept','Accepted'],['reject','Rejected']].forEach(([label,newStatus])=>{
+            if(!old.exists())throw Error(t('error'));
 
-       actions.append(
-        btn(t(label),async()=>{
+            if(old.data().status!=='Pending'){
+             throw Error('Booking status has already changed.');
+            }
 
-         try{
+            tx.update(d.ref,{status:newStatus});
+           });
 
-          await runTransaction(db,async tx=>{
+           await list('all');
+           msg(t('saved'));
 
-           const old=await tx.get(d.ref);
-
-           if(!old.exists())throw Error(t('error'));
-
-           if(old.data().status!=='Pending'){
-            throw Error('Booking status has already changed.');
-           }
-
-           tx.update(d.ref,{status:newStatus});
-
-          });
-
-          await list('all');
-          msg(t('saved'));
-
-         }catch(e){
-          msg(e.message);
-         }
-
-        })
-       );
-
-      });
+          }catch(e){
+           msg(e.message);
+          }
+         })
+        );
+       }
+      );
      }
 
-     // COMPLETE BOOKING
+     /* COMPLETE BOOKING */
      if(v.status==='Accepted'){
-
       const f=el('form');
-
       const actual=field(f,'actual','date');
 
       actual.value=v.actualDate||dateISO();
@@ -1371,15 +1333,12 @@ async function list(k){
       actions.append(f);
 
       f.onsubmit=async e=>{
-
        e.preventDefault();
 
        try{
-
         if(!actual.value)throw Error(t('date'));
 
         await runTransaction(db,async tx=>{
-
          const old=await tx.get(d.ref);
 
          if(!old.exists())throw Error(t('error'));
@@ -1393,7 +1352,6 @@ async function list(k){
           actualDate:actual.value,
           nextDate:nextDate(actual.value)
          });
-
         });
 
         await list('all');
@@ -1402,13 +1360,11 @@ async function list(k){
        }catch(e){
         msg(e.message);
        }
-
       };
      }
 
-     // RESCHEDULE BOOKING
+     /* RESCHEDULE BOOKING */
      if(v.status==='Pending'||v.status==='Accepted'){
-
       const move=el('form');
 
       const newBookingDate=field(move,'date','date');
@@ -1425,12 +1381,13 @@ async function list(k){
       actions.append(move);
 
       move.onsubmit=async e=>{
-
        e.preventDefault();
 
        try{
-
-        if(!newBookingDate.value||newBookingDate.value<dateISO()){
+        if(
+         !newBookingDate.value||
+         newBookingDate.value<dateISO()
+        ){
          throw Error(t('date'));
         }
 
@@ -1439,24 +1396,26 @@ async function list(k){
         }
 
         await runTransaction(db,async tx=>{
-
          const old=await tx.get(d.ref);
 
          if(!old.exists())throw Error(t('error'));
 
          const data=old.data();
 
-         if(data.status!=='Pending'&&data.status!=='Accepted'){
+         if(
+          data.status!=='Pending'&&
+          data.status!=='Accepted'
+         ){
           throw Error('This booking cannot be rescheduled.');
          }
 
+         // KEEP FIRST ORIGINAL DATE
          tx.update(d.ref,{
           originalDate:data.originalDate||data.date,
           originalTime:data.originalTime||data.time,
           date:newBookingDate.value,
           time:newBookingTime.value
          });
-
         });
 
         await list('all');
@@ -1465,141 +1424,25 @@ async function list(k){
        }catch(e){
         msg(e.message);
        }
-
       };
      }
     }
 
     c.append(box);
-
    });
-
   }
 
-  // LIVE SEARCH
+  /* LIVE SEARCH */
   searchInput.addEventListener('input',showBookings);
-
   showBookings();
 
  }catch(e){
   msg(e.message);
  }
 }
-       }
-      }));
-     });
-    }
 
-    /* Complete accepted booking */
-    if(v.status==='Accepted'){
-     const f=el('form');
-     const actual=field(f,'actual','date');
-
-     actual.value=v.actualDate||dateISO();
-     actual.max=dateISO();
-
-     const b=el('button',t('complete'));
-     b.type='submit';
-     f.append(b);
-     box.append(f);
-
-     f.onsubmit=async e=>{
-      e.preventDefault();
-
-      try{
-       if(!actual.value)throw Error(t('date'));
-
-       await runTransaction(db,async tx=>{
-        const old=await tx.get(d.ref);
-
-        if(!old.exists())throw Error(t('error'));
-
-        if(old.data().status!=='Accepted'){
-         throw Error('This booking is not accepted.');
-        }
-
-        tx.update(d.ref,{
-         status:'Completed',
-         actualDate:actual.value,
-         nextDate:nextDate(actual.value)
-        });
-       });
-
-       await list('all');
-       msg(t('saved'));
-
-      }catch(e){
-       msg(e.message);
-      }
-     };
-    }
-
-    /* Reschedule without changing Order ID */
-    if(v.status==='Pending'||v.status==='Accepted'){
-     const move=el('form');
-
-     const newBookingDate=field(move,'date','date');
-     const newBookingTime=slotField(move);
-
-     newBookingDate.value=v.date||'';
-     newBookingDate.min=dateISO();
-     newBookingTime.value=v.time||'';
-
-     const saveButton=el('button',t('save'));
-     saveButton.type='submit';
-     move.append(saveButton);
-     box.append(move);
-
-     move.onsubmit=async e=>{
-      e.preventDefault();
-
-      try{
-       if(!newBookingDate.value||newBookingDate.value<dateISO()){
-        throw Error(t('date'));
-       }
-
-       if(!newBookingTime.value){
-        throw Error(t('choose'));
-       }
-
-       await runTransaction(db,async tx=>{
-        const old=await tx.get(d.ref);
-
-        if(!old.exists())throw Error(t('error'));
-
-        const currentStatus=old.data().status;
-
-        if(currentStatus!=='Pending'&&currentStatus!=='Accepted'){
-         throw Error('This booking cannot be rescheduled.');
-        }
-
-        tx.update(d.ref,{
-         date:newBookingDate.value,
-         time:newBookingTime.value
-        });
-       });
-
-       await list('all');
-       msg(t('saved'));
-
-      }catch(e){
-       msg(e.message);
-      }
-     };
-    }
-   }
-
-   c.append(box);
-  });
-
- }catch(e){
-  msg(e.message);
- }
-}
-
-/* Start website */
+/* START WEBSITE */
 translate();
 </script>
-
 </body>
 </html>
