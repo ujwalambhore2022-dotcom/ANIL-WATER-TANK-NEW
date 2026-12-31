@@ -566,6 +566,112 @@ body.welcome-view .water-showcase{display:none}
 
  .booking-search button{min-width:90px}
 } 
+ /* CUSTOMER DETAILS - BLUE NEON */
+.customer-details-box{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ padding:17px;
+ margin:14px 0;
+ border:2px solid #00dfff;
+ border-radius:22px;
+ background:linear-gradient(110deg,#07547e,#031b32);
+ box-shadow:0 0 16px #00cfff88,inset 0 0 15px #00cfff22;
+}
+
+.customer-details-icon{
+ font-size:42px;
+ min-width:50px;
+ text-align:center;
+}
+
+.customer-details-info{
+ min-width:0;
+ flex:1;
+ text-align:left;
+}
+
+.customer-details-info p{
+ margin:7px 0;
+ text-align:left;
+ overflow-wrap:anywhere;
+ color:#fff;
+ font-size:15px;
+}
+
+.customer-details-info strong{
+ color:#00eaff;
+}
+
+/* SERVICE DETAILS - BLUE NEON */
+.service-details-box{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:17px;
+ margin:12px 0;
+ border:2px solid #00dfff;
+ border-radius:22px;
+ background:linear-gradient(110deg,#07547e,#031b32);
+ box-shadow:0 0 16px #00cfff88,inset 0 0 15px #00cfff22;
+}
+
+.service-details-name{
+ flex:1;
+ min-width:0;
+ text-align:left;
+ color:white;
+ font-size:16px;
+ font-weight:800;
+ overflow-wrap:anywhere;
+}
+
+.service-details-name small{
+ display:block;
+ color:#8af0ff;
+ margin-bottom:6px;
+ font-size:12px;
+}
+
+.service-details-amount{
+ text-align:right;
+ color:#ffe28a;
+ font-size:19px;
+ font-weight:900;
+ white-space:nowrap;
+}
+
+.service-details-amount small{
+ display:block;
+ color:#8af0ff;
+ font-size:12px;
+ margin-bottom:6px;
+}
+
+@media(max-width:520px){
+ .customer-details-box{
+  padding:13px;
+  gap:10px;
+ }
+ .customer-details-icon{
+  font-size:33px;
+  min-width:38px;
+ }
+ .customer-details-info p{
+  font-size:13px;
+ }
+ .service-details-box{
+  padding:13px;
+  gap:8px;
+ }
+ .service-details-name{
+  font-size:14px;
+ }
+ .service-details-amount{
+  font-size:16px;
+ }
+}
 </style>
 </head>
 
@@ -1366,41 +1472,72 @@ c.append(searchBox);
 
     top.append(order,status);
     box.append(top);
+    
+    /* CUSTOMER DETAILS BOX */
+const customerBox=el('div');
+customerBox.className='customer-details-box';
 
-    /* CUSTOMER DETAILS */
-    const customer=el('div');
-    customer.className='booking-customer';
+const customerIcon=el('div','👤');
+customerIcon.className='customer-details-icon';
 
-    customer.append(
-     el('p','👤 '+(v.customerName||'Customer')),
-     el('p','📱 '+(v.mobile||'Not available')),
-     el('p','✉️ '+(v.email||'Not available'))
-    );
+const customerInfo=el('div');
+customerInfo.className='customer-details-info';
 
-    box.append(customer);
+const customerName=el('p');
+customerName.innerHTML='<strong>Customer Name:</strong> ';
+customerName.append(el('span',v.customerName||'Customer'));
 
-    /* SERVICES */
-    (v.items||[]).forEach(i=>{
-     const service=el(
-      'p',
-      '🧹 '+t(i.service)+' · '+i.capacity+' L · ₹'+i.price
-     );
-     service.className='booking-customer';
-     box.append(service);
-    });
+const customerEmail=el('p');
+customerEmail.innerHTML='<strong>Email Address:</strong> ';
+customerEmail.append(el('span',v.email||'Not available'));
 
-    if(!v.items&&v.service){
-     box.append(
-      el('p','🧹 '+t(v.service)+' · '+(v.capacity||'')+' L')
-     );
-    }
+customerInfo.append(customerName,customerEmail);
+customerBox.append(customerIcon,customerInfo);
+box.append(customerBox);
 
-    const total=el(
-     'p',
-     '💰 Total Amount: ₹'+(v.price||0)
-    );
-    total.className='booking-customer';
-    box.append(total);
+/* SERVICE DETAILS BOXES */
+(v.items||[]).forEach(i=>{
+ const serviceBox=el('div');
+ serviceBox.className='service-details-box';
+
+ const serviceName=el('div');
+ serviceName.className='service-details-name';
+
+ const serviceLabel=el('small','SERVICE DETAILS');
+ serviceName.append(serviceLabel);
+
+ const serviceText=el(
+  'div',
+  t(i.service)+' · '+i.capacity+' L'
+ );
+ serviceName.append(serviceText);
+
+ const amount=el('div');
+ amount.className='service-details-amount';
+
+ amount.append(
+  el('small','AMOUNT'),
+  el('div','₹'+(i.price||0))
+ );
+
+ serviceBox.append(serviceName,amount);
+ box.append(serviceBox);
+});
+
+/* TOTAL AMOUNT */
+if(v.items && v.items.length>1){
+ const totalBox=el('div');
+ totalBox.className='service-details-box';
+
+ const totalLabel=el('div','TOTAL AMOUNT');
+ totalLabel.className='service-details-name';
+
+ const totalValue=el('div','₹'+(v.price||0));
+ totalValue.className='service-details-amount';
+
+ totalBox.append(totalLabel,totalValue);
+ box.append(totalBox);
+}
 
     /* 1. ORIGINAL BOOKING DATE */
 const originalDate=v.originalDate||v.date;
