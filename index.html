@@ -1499,23 +1499,28 @@ searchInput.addEventListener('keydown',function(e){
 
   /* DISPLAY BOOKINGS */
   function showBookings(){
+const term = searchInput.value.trim().toLowerCase();
 
-   // REMOVE OLD CARDS AND OLD EMPTY MESSAGES
-   c.querySelectorAll('.booking-card,.booking-empty')
-    .forEach(node=>node.remove());
+const filtered = docs.filter(d => {
+  const v = d.data();
 
-   const term=searchInput.value.trim().toLowerCase();
-   console.log('SEARCH TERM:', term);
-const filtered=docs.filter(d=>{
-  const v=d.data();
-  const order=String(displayOrderId(v,d.id)).toLowerCase();
+  const searchData = [
+    displayOrderId(v, d.id),
+    d.id,
+    v.orderId,
+    v.orderNumber,
+    v.customerName,
+    v.name,
+    v.mobile,
+    v.phone,
+    v.email,
+    v.customerEmail,
+    v.address,
+    v.location
+  ];
 
-  return (
-    order.includes(term)||
-    String(v.customerName||'').toLowerCase().includes(term)||
-    String(v.mobile||'').toLowerCase().includes(term)||
-    String(v.email||'').toLowerCase().includes(term)||
-    String(v.address||'').toLowerCase().includes(term)
+  return searchData.some(value =>
+    String(value || '').toLowerCase().includes(term)
   );
 });
 
