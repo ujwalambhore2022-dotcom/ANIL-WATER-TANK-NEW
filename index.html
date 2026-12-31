@@ -1530,6 +1530,7 @@ const filtered = docs.filter(d => {
     String(value || '').toLowerCase().includes(term)
   );
 });
+   alert('FILTER COMPLETE');
 alert('MATCHED BOOKINGS: ' + filtered.length);
    if(filtered.length===0){
     const empty=el(
