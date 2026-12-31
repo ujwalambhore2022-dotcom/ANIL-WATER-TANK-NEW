@@ -1103,79 +1103,297 @@ function displayOrderId(v,docId){
 
 /* Customer history and Admin bookings */
 async function list(k){
+
  const c=content(t(k));
 
  try{
+
   const q=admin
    ?collection(db,'bookings')
    :query(
-     collection(db,'bookings'),
-     where('uid','==',user.uid)
+      collection(db,'bookings'),
+      where('uid','==',user.uid)
     );
 
   const snap=await getDocs(q);
 
-  if(snap.empty){
-   c.append(el('p',t('empty')));
-   return;
+  const docs=sortNewestFirst([...snap.docs]);
+
+  // SEARCH BOX
+  const searchBox=el('div');
+  searchBox.className='booking-search';
+
+  const searchInput=el('input');
+  searchInput.type='search';
+  searchInput.placeholder='Search by Order ID / Name / Mobile';
+  searchBox.append(searchInput);
+  c.append(searchBox);
+
+  // DATE FORMAT
+  function showDate(value){
+   if(!value)return 'Not available';
+
+   const d=new Date(value+'T00:00:00');
+
+   if(isNaN(d.getTime()))return value;
+
+   return d.toLocaleDateString('en-IN',{
+    day:'2-digit',
+    month:'short',
+    year:'numeric'
+   });
   }
 
-  sortNewestFirst([...snap.docs]).forEach(d=>{
-   const v=d.data();
-   const box=el('div');
+  // COLOURED INFORMATION PANEL
+  function makePanel(icon,label,heading,value,extraClass=''){
 
-   box.className='card';
+   const panel=el('div');
+   panel.className='booking-panel '+extraClass;
 
-   box.append(
-    el('h3',t('orderid')+': '+displayOrderId(v,d.id)),
-    el('h3',t('status')+': '+t(v.status)),
-    el('p',(v.customerName||'')+' | '+(v.mobile||'')),
-    el('p',v.email||'')
-   );
+   const ic=el('div',icon);
+   ic.className='b-icon';
 
-   (v.items||[]).forEach(i=>{
-    box.append(
-     el('p',t(i.service)+' · '+i.capacity+' L · ₹'+i.price)
+   const info=el('div');
+
+   const tag=el('span',label);
+   tag.className='b-label';
+
+   const title=el('div',heading);
+   title.className='b-heading';
+
+   info.append(tag,title);
+
+   const val=el('div',value||'Not available');
+   val.className='b-value';
+
+   panel.append(ic,info,val);
+
+   return panel;
+  }
+
+  // DISPLAY BOOKINGS
+  function showBookings(){
+
+   const oldCards=c.querySelectorAll('.booking-card');
+   oldCards.forEach(card=>card.remove());
+
+   const term=searchInput.value.trim().toLowerCase();
+
+   const filtered=docs.filter(d=>{
+
+    const v=d.data();
+
+    const order=String(displayOrderId(v,d.id)).toLowerCase();
+
+    return (
+     order.includes(term) ||
+     (v.customerName||'').toLowerCase().includes(term) ||
+     (v.mobile||'').toLowerCase().includes(term) ||
+     (v.email||'').toLowerCase().includes(term)
     );
    });
 
-   if(!v.items&&v.service){
-    box.append(el('p',t(v.service)+' · '+v.capacity+' L'));
+   if(filtered.length===0){
+    const empty=el('p',term?'No matching bookings found.':t('empty'));
+    empty.className='booking-empty';
+    c.append(empty);
+    return;
    }
 
-   box.append(
-    el('p',(v.date||'')+' | '+(v.time||'')+' | ₹'+(v.price||0)),
-    el('p',v.address||'')
-   );
+   filtered.forEach(d=>{
 
-   if(v.actualDate){
-    box.append(
-     el('p',t('actual')+': '+v.actualDate),
-     el('p',t('due')+': '+(v.nextDate||''))
+    const v=d.data();
+
+    const box=el('div');
+    box.className='booking-card';
+
+    // TOP SECTION
+    const top=el('div');
+    top.className='booking-top';
+
+    const order=el(
+     'div',
+     'Order ID: '+displayOrderId(v,d.id)
     );
-   }
+    order.className='booking-order';
 
-   /* Admin actions */
-   if(admin){
-    const actions=el('div');
-    actions.className='actions';
-    box.append(actions);
+    const status=el('span',t(v.status)||v.status||'Pending');
+    status.className='booking-status '+(v.status||'Pending');
 
-    /* Accept or Reject pending booking */
-    if(v.status==='Pending'){
-     [['accept','Accepted'],['reject','Rejected']].forEach(([label,status])=>{
-      actions.append(btn(t(label),async()=>{
+    top.append(order,status);
+    box.append(top);
+
+    // CUSTOMER DETAILS
+    const customer=el('div');
+    customer.className='booking-customer';
+
+    const name=el('p','👤 '+(v.customerName||'Customer'));
+    const mobile=el('p','📱 '+(v.mobile||'Not available'));
+    const email=el('p','✉️ '+(v.email||'Not available'));
+
+    customer.append(name,mobile,email);
+    box.append(customer);
+
+    // SERVICE DETAILS
+    (v.items||[]).forEach(i=>{
+     const service=el(
+      'p',
+      '🧹 '+t(i.service)+' · '+i.capacity+' L · ₹'+i.price
+     );
+     service.className='booking-customer';
+     box.append(service);
+    });
+
+    if(!v.items&&v.service){
+     box.append(
+      el('p','🧹 '+t(v.service)+' · '+(v.capacity||'')+' L')
+     );
+    }
+
+    const total=el('p','💰 Total Amount: ₹'+(v.price||0));
+    total.className='booking-customer';
+    box.append(total);
+
+    // ORIGINAL BOOKING DATE
+    const originalDate=v.originalDate||v.date;
+    const originalTime=v.originalTime||v.time||'';
+
+    box.append(
+     makePanel(
+      '📅',
+      'ORIGINAL BOOKING',
+      'Original Booking Date',
+      showDate(originalDate)+' '+originalTime
+     )
+    );
+
+    // RESCHEDULED DATE
+    if(
+     v.originalDate &&
+     (v.originalDate!==v.date || v.originalTime!==v.time)
+    ){
+
+     box.append(
+      makePanel(
+       '🔄',
+       'RESCHEDULED',
+       'New Booking Date',
+       showDate(v.date)+' '+(v.time||''),
+       'gold-panel'
+      )
+     );
+    }
+
+    // NEXT CLEANING DATE
+    if(v.nextDate){
+
+     box.append(
+      makePanel(
+       '🟢',
+       'NEXT CLEANING',
+       'Next Cleaning Date',
+       showDate(v.nextDate),
+       'green-panel'
+      )
+     );
+    }
+
+    // CUSTOMER LOCATION
+    box.append(
+     makePanel(
+      '📍',
+      'LOCATION',
+      'Customer Location',
+      v.address||'No address',
+      'purple-panel'
+     )
+    );
+
+    // ADMIN ACTIONS
+    if(admin){
+
+     const actions=el('div');
+     actions.className='booking-actions';
+
+     box.append(actions);
+
+     // ACCEPT / REJECT
+     if(v.status==='Pending'){
+
+      [['accept','Accepted'],['reject','Rejected']].forEach(([label,newStatus])=>{
+
+       actions.append(
+        btn(t(label),async()=>{
+
+         try{
+
+          await runTransaction(db,async tx=>{
+
+           const old=await tx.get(d.ref);
+
+           if(!old.exists())throw Error(t('error'));
+
+           if(old.data().status!=='Pending'){
+            throw Error('Booking status has already changed.');
+           }
+
+           tx.update(d.ref,{status:newStatus});
+
+          });
+
+          await list('all');
+          msg(t('saved'));
+
+         }catch(e){
+          msg(e.message);
+         }
+
+        })
+       );
+
+      });
+     }
+
+     // COMPLETE BOOKING
+     if(v.status==='Accepted'){
+
+      const f=el('form');
+
+      const actual=field(f,'actual','date');
+
+      actual.value=v.actualDate||dateISO();
+      actual.max=dateISO();
+
+      const completeButton=el('button',t('complete'));
+      completeButton.type='submit';
+
+      f.append(completeButton);
+      actions.append(f);
+
+      f.onsubmit=async e=>{
+
+       e.preventDefault();
+
        try{
+
+        if(!actual.value)throw Error(t('date'));
+
         await runTransaction(db,async tx=>{
+
          const old=await tx.get(d.ref);
 
          if(!old.exists())throw Error(t('error'));
 
-         if(old.data().status!=='Pending'){
-          throw Error('This booking status has already changed.');
+         if(old.data().status!=='Accepted'){
+          throw Error('This booking is not accepted.');
          }
 
-         tx.update(d.ref,{status});
+         tx.update(d.ref,{
+          status:'Completed',
+          actualDate:actual.value,
+          nextDate:nextDate(actual.value)
+         });
+
         });
 
         await list('all');
@@ -1183,6 +1401,90 @@ async function list(k){
 
        }catch(e){
         msg(e.message);
+       }
+
+      };
+     }
+
+     // RESCHEDULE BOOKING
+     if(v.status==='Pending'||v.status==='Accepted'){
+
+      const move=el('form');
+
+      const newBookingDate=field(move,'date','date');
+      const newBookingTime=slotField(move);
+
+      newBookingDate.value=v.date||'';
+      newBookingDate.min=dateISO();
+      newBookingTime.value=v.time||'';
+
+      const saveButton=el('button',t('save'));
+      saveButton.type='submit';
+
+      move.append(saveButton);
+      actions.append(move);
+
+      move.onsubmit=async e=>{
+
+       e.preventDefault();
+
+       try{
+
+        if(!newBookingDate.value||newBookingDate.value<dateISO()){
+         throw Error(t('date'));
+        }
+
+        if(!newBookingTime.value){
+         throw Error(t('choose'));
+        }
+
+        await runTransaction(db,async tx=>{
+
+         const old=await tx.get(d.ref);
+
+         if(!old.exists())throw Error(t('error'));
+
+         const data=old.data();
+
+         if(data.status!=='Pending'&&data.status!=='Accepted'){
+          throw Error('This booking cannot be rescheduled.');
+         }
+
+         tx.update(d.ref,{
+          originalDate:data.originalDate||data.date,
+          originalTime:data.originalTime||data.time,
+          date:newBookingDate.value,
+          time:newBookingTime.value
+         });
+
+        });
+
+        await list('all');
+        msg(t('saved'));
+
+       }catch(e){
+        msg(e.message);
+       }
+
+      };
+     }
+    }
+
+    c.append(box);
+
+   });
+
+  }
+
+  // LIVE SEARCH
+  searchInput.addEventListener('input',showBookings);
+
+  showBookings();
+
+ }catch(e){
+  msg(e.message);
+ }
+}
        }
       }));
      });
