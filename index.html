@@ -672,6 +672,74 @@ body.welcome-view .water-showcase{display:none}
   font-size:16px;
  }
 }
+ /* CUSTOMER & SERVICE DETAILS */
+
+.customer-details-icon{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:65px;
+ height:65px;
+ flex-shrink:0;
+ border:2px solid #00dfff;
+ border-radius:50%;
+ background:linear-gradient(145deg,#07547e,#031b32);
+ box-shadow:0 0 14px #00cfff88;
+}
+
+.customer-details-info p{
+ margin:5px 0;
+ text-align:left;
+}
+
+.service-details-box{
+ display:grid;
+ grid-template-columns:55px minmax(0,1fr) auto;
+ align-items:center;
+ gap:12px;
+}
+
+.service-details-icon{
+ font-size:38px;
+ text-align:center;
+}
+
+.service-detail-item{
+ margin:5px 0;
+ color:white;
+}
+
+.service-detail-item small{
+ color:#8af0ff;
+}
+
+.service-details-amount{
+ border-left:2px solid #8af0ff;
+ padding-left:12px;
+ text-align:right;
+ color:#ffe28a;
+}
+
+@media(max-width:520px){
+ .customer-details-icon{
+  width:42px;
+  height:42px;
+ }
+
+ .service-details-box{
+  grid-template-columns:30px minmax(0,1fr) auto;
+  gap:6px;
+ }
+
+ .service-details-icon{
+  font-size:24px;
+ }
+
+ .service-details-amount{
+  padding-left:6px;
+  font-size:14px;
+ }
+}
 </style>
 </head>
 
@@ -1473,7 +1541,7 @@ c.append(searchBox);
     top.append(order,status);
     box.append(top);
     
-    /* CUSTOMER DETAILS BOX */
+/* CUSTOMER DETAILS BOX */
 const customerBox=el('div');
 customerBox.className='customer-details-box';
 
@@ -1484,60 +1552,73 @@ const customerInfo=el('div');
 customerInfo.className='customer-details-info';
 
 const customerName=el('p');
-customerName.innerHTML='<strong>Customer Name:</strong> ';
-customerName.append(el('span',v.customerName||'Customer'));
+customerName.append(
+ el('strong','Customer Name: '),
+ el('span',v.customerName||'Customer')
+);
+
+const customerMobile=el('p');
+customerMobile.append(
+ el('strong','📞 Contact Number: '),
+ el('span',v.mobile||'Not available')
+);
 
 const customerEmail=el('p');
-customerEmail.innerHTML='<strong>Email Address:</strong> ';
-customerEmail.append(el('span',v.email||'Not available'));
+customerEmail.append(
+ el('strong','✉️ Email Address: '),
+ el('span',v.email||'Not available')
+);
 
-customerInfo.append(customerName,customerEmail);
+customerInfo.append(
+ customerName,
+ customerMobile,
+ customerEmail
+);
+
 customerBox.append(customerIcon,customerInfo);
 box.append(customerBox);
 
-/* SERVICE DETAILS BOXES */
+/* SERVICE DETAILS BOX */
+const serviceBox=el('div');
+serviceBox.className='service-details-box';
+
+const serviceIcon=el('div','🛠️');
+serviceIcon.className='service-details-icon';
+
+const serviceInfo=el('div');
+serviceInfo.className='service-details-name';
+
+serviceInfo.append(
+ el('small','SERVICE DETAILS')
+);
+
 (v.items||[]).forEach(i=>{
- const serviceBox=el('div');
- serviceBox.className='service-details-box';
+ const item=el('div');
+ item.className='service-detail-item';
 
- const serviceName=el('div');
- serviceName.className='service-details-name';
-
- const serviceLabel=el('small','SERVICE DETAILS');
- serviceName.append(serviceLabel);
-
- const serviceText=el(
-  'div',
-  t(i.service)+' · '+i.capacity+' L'
- );
- serviceName.append(serviceText);
-
- const amount=el('div');
- amount.className='service-details-amount';
-
- amount.append(
-  el('small','AMOUNT'),
-  el('div','₹'+(i.price||0))
+ item.append(
+  el('div',t(i.service)),
+  el('small','Capacity: '+i.capacity+' L')
  );
 
- serviceBox.append(serviceName,amount);
- box.append(serviceBox);
+ serviceInfo.append(item);
 });
 
-/* TOTAL AMOUNT */
-if(v.items && v.items.length>1){
- const totalBox=el('div');
- totalBox.className='service-details-box';
+const totalAmount=el('div');
+totalAmount.className='service-details-amount';
 
- const totalLabel=el('div','TOTAL AMOUNT');
- totalLabel.className='service-details-name';
+totalAmount.append(
+ el('small','Total Amount'),
+ el('div','₹'+(v.price||0))
+);
 
- const totalValue=el('div','₹'+(v.price||0));
- totalValue.className='service-details-amount';
+serviceBox.append(
+ serviceIcon,
+ serviceInfo,
+ totalAmount
+);
 
- totalBox.append(totalLabel,totalValue);
- box.append(totalBox);
-}
+box.append(serviceBox);
 
     /* 1. ORIGINAL BOOKING DATE */
 const originalDate=v.originalDate||v.date;
